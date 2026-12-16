@@ -1,0 +1,10 @@
+scenario,response_band,q,lower,upper,status,witness,certificate,free_lower,free_upper,fixed_minus_free_lower,fixed_minus_free_upper
+alpha_0,0.0,2,17,17,exact,alpha0_CEE_fixed,data/frontiers/frontiers.csv,10,10,7,7
+alpha_0,1e-06,2,17,17,exact,alpha0_CEE_fixed,data/frontiers/frontiers.csv,10,10,7,7
+alpha_0,0.0001,2,17,17,exact,alpha0_CEE_fixed,data/frontiers/frontiers.csv,10,10,7,7
+alpha_025,0.0,2,19,19,exact,CEE_fixed,data/frontiers/frontiers.csv,13,13,6,6
+alpha_025,1e-06,2,19,19,exact,CEE_fixed,data/frontiers/frontiers.csv,13,13,6,6
+alpha_025,0.0001,2,19,19,exact,CEE_fixed,data/frontiers/frontiers.csv,14,14,5,5
+primary,0.0,2,19,19,exact,CEE_fixed,data/frontiers/frontiers.csv,14,14,5,5
+primary,1e-06,2,19,19,exact,CEE_fixed,data/frontiers/frontiers.csv,14,14,5,5
+primary,0.0001,2,19,19,exact,CEE_fixed,data/frontiers/frontiers.csv,14,14,5,5

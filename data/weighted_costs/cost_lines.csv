@@ -1,0 +1,4 @@
+policy,K,other_complements,slovenian_complement
+fixed,19,19,0
+flexible_with_Slovenia_payment,14,13,1
+flexible_without_Slovenia_payment,18,18,0

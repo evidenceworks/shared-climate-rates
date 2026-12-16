@@ -1,0 +1,1482 @@
+{
+  "passed": true,
+  "matrix_sha256": "f82ee0744c2eb30c6b72f5fbc993a42645ebb09264917f9b940198a02c36497d",
+  "method": "Independent exact upper envelopes plus separate event-set sweep",
+  "production_imports": false,
+  "country_rate_cases": 46,
+  "seconds": 51.31959511900004,
+  "records": [
+    {
+      "country": "Austria",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 10176,
+      "endpoint_sha256": "ab1e1d24d4641d1b7dcc3e21ebe21b4e6d08b9255a8bcf31c52b8a36cb48d346",
+      "action_intervals": [
+        6010,
+        6116
+      ],
+      "unbounded_intervals": [
+        1815,
+        1815
+      ],
+      "upper_hull_line_count": 6960,
+      "original_lines": 22178,
+      "optima": {
+        "primary": {
+          "maxE": "61384583690611750044259/140737488355328",
+          "minT": "8326231425747600283777224110558045966465750932631793/8058763843631730683284640872299399709982720",
+          "feasible_points": 1738,
+          "feasible_open_intervals": 1739
+        },
+        "strict": {
+          "maxE": "60804889151121913344931/140737488355328",
+          "minT": "3689804750509916365310327333594625278642545245327043/3000216468869412715527042076176948496695296",
+          "feasible_points": 1517,
+          "feasible_open_intervals": 1518
+        }
+      },
+      "seconds": 0.9133274080004412
+    },
+    {
+      "country": "Austria",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 9531,
+      "endpoint_sha256": "be11239ced6b2b37ee210cc69662aef1c2e8de78924505178f755ecae3fbdd06",
+      "action_intervals": [
+        5599,
+        5697
+      ],
+      "unbounded_intervals": [
+        1815,
+        1815
+      ],
+      "upper_hull_line_count": 6833,
+      "original_lines": 22178,
+      "optima": {
+        "primary": {
+          "maxE": "61269681554370834307995/140737488355328",
+          "minT": "136936363490352354447299244336815594676126885054177436377/193993717675019337177205933190912169495758897152",
+          "feasible_points": 1391,
+          "feasible_open_intervals": 1392
+        },
+        "strict": {
+          "maxE": "60589557179744532174619/140737488355328",
+          "minT": "26481420719442645001438037626214279972883339361430671/30310790102458433871177465019875770088030208",
+          "feasible_points": 1214,
+          "feasible_open_intervals": 1215
+        }
+      },
+      "seconds": 0.9783082509993619
+    },
+    {
+      "country": "Belgium",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 4817,
+      "endpoint_sha256": "98c6d404b9d83f4b21e21868e018bd3eb940126221818fedba0224fad3225bd7",
+      "action_intervals": [
+        2542,
+        2594
+      ],
+      "unbounded_intervals": [
+        714,
+        714
+      ],
+      "upper_hull_line_count": 3213,
+      "original_lines": 8970,
+      "optima": {
+        "primary": {
+          "maxE": "7761154391157620016547/70368744177664",
+          "minT": "76359958464378218097851479691847229996921319076131609/835819084811695814825794200346275903336087552",
+          "feasible_points": 127,
+          "feasible_open_intervals": 128
+        },
+        "strict": {
+          "maxE": "7736867829661231232971/70368744177664",
+          "minT": "34720268568697947427503258292340520918392494764261/349501924739951079992168366060020550336512",
+          "feasible_points": 61,
+          "feasible_open_intervals": 62
+        }
+      },
+      "seconds": 0.4346358450002299
+    },
+    {
+      "country": "Belgium",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 4270,
+      "endpoint_sha256": "dcccd911de6659b76368dedb6324e35e573b84886fd7fd981d56aef541a264c0",
+      "action_intervals": [
+        2299,
+        2355
+      ],
+      "unbounded_intervals": [
+        714,
+        714
+      ],
+      "upper_hull_line_count": 3084,
+      "original_lines": 8970,
+      "optima": {
+        "primary": {
+          "maxE": null,
+          "minT": null,
+          "feasible_points": 0,
+          "feasible_open_intervals": 0
+        },
+        "strict": {
+          "maxE": null,
+          "minT": null,
+          "feasible_points": 0,
+          "feasible_open_intervals": 0
+        }
+      },
+      "seconds": 0.36075907800022833
+    },
+    {
+      "country": "Bulgaria",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 16263,
+      "endpoint_sha256": "271869e64231c0cc408a87e1c8c95b63fd79f14be7c715e452365b1156ba4466",
+      "action_intervals": [
+        9017,
+        9084
+      ],
+      "unbounded_intervals": [
+        2115,
+        2115
+      ],
+      "upper_hull_line_count": 9019,
+      "original_lines": 26689,
+      "optima": {
+        "primary": {
+          "maxE": "7671498669913525810903685/9007199254740992",
+          "minT": "5170008907007260924861034597390627051070532655827/3182209048033720511344809720473263800320",
+          "feasible_points": 3210,
+          "feasible_open_intervals": 3211
+        },
+        "strict": {
+          "maxE": "7657831276711395874841221/9007199254740992",
+          "minT": "434846187626066651532769222358567229789112197796946119/263946870111081402498929621300047284187168768",
+          "feasible_points": 3176,
+          "feasible_open_intervals": 3177
+        }
+      },
+      "seconds": 1.5781445889997485
+    },
+    {
+      "country": "Bulgaria",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 15774,
+      "endpoint_sha256": "71be57624c21e110d4cb9951b650277f30a7ddc26f073d8a6a5d75cb06811b41",
+      "action_intervals": [
+        8765,
+        8807
+      ],
+      "unbounded_intervals": [
+        2115,
+        2115
+      ],
+      "upper_hull_line_count": 8937,
+      "original_lines": 26689,
+      "optima": {
+        "primary": {
+          "maxE": "7653978784416639083373189/9007199254740992",
+          "minT": "60079995749848905613418740417718890056042996047348505/44356253109278164325457140256355948605472768",
+          "feasible_points": 3093,
+          "feasible_open_intervals": 3094
+        },
+        "strict": {
+          "maxE": "7653978784416639083373189/9007199254740992",
+          "minT": "60079995749848905613418740417718890056042996047348505/44356253109278164325457140256355948605472768",
+          "feasible_points": 3093,
+          "feasible_open_intervals": 3094
+        }
+      },
+      "seconds": 1.476844058000097
+    },
+    {
+      "country": "Croatia",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 7102,
+      "endpoint_sha256": "eaf21f002f9264b5b85f9f111b0a8f56af4b60a25e5a8d9509509ab8e51ddb3d",
+      "action_intervals": [
+        4942,
+        4958
+      ],
+      "unbounded_intervals": [
+        1321,
+        1321
+      ],
+      "upper_hull_line_count": 4536,
+      "original_lines": 16328,
+      "optima": {
+        "primary": {
+          "maxE": "1689458199840459867213693/2251799813685248",
+          "minT": "464424529150158768419155415105781768221250712014707779105/401186398410044525886052153865095502379368841216",
+          "feasible_points": 2488,
+          "feasible_open_intervals": 2489
+        },
+        "strict": {
+          "maxE": "1684462247982361175781245/2251799813685248",
+          "minT": "103384781159135062587336125708974174872048964080200031/84691007610168027665077813428671819932499968",
+          "feasible_points": 2440,
+          "feasible_open_intervals": 2441
+        }
+      },
+      "seconds": 0.6577012349998768
+    },
+    {
+      "country": "Croatia",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 6927,
+      "endpoint_sha256": "4d4cba0a8c2f7029bb624d2dcc54943dfa25e0e226932166f126fc77bcbe842e",
+      "action_intervals": [
+        4807,
+        4826
+      ],
+      "unbounded_intervals": [
+        1321,
+        1321
+      ],
+      "upper_hull_line_count": 4509,
+      "original_lines": 16328,
+      "optima": {
+        "primary": {
+          "maxE": "1686964132160063052463997/2251799813685248",
+          "minT": "80408606564270428889856478776134175608542551833638295/80867593977209329198275250875745581660110848",
+          "feasible_points": 2473,
+          "feasible_open_intervals": 2474
+        },
+        "strict": {
+          "maxE": "1686964132160063052463997/2251799813685248",
+          "minT": "80408606564270428889856478776134175608542551833638295/80867593977209329198275250875745581660110848",
+          "feasible_points": 2473,
+          "feasible_open_intervals": 2474
+        }
+      },
+      "seconds": 0.6446368360002452
+    },
+    {
+      "country": "Czechia",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 12702,
+      "endpoint_sha256": "d8e5a14c892aaca537657df0af06a481ce073795eb32635b67272a62a63bd645",
+      "action_intervals": [
+        6287,
+        6302
+      ],
+      "unbounded_intervals": [
+        1637,
+        1637
+      ],
+      "upper_hull_line_count": 7454,
+      "original_lines": 21281,
+      "optima": {
+        "primary": {
+          "maxE": "136120025001984213463917/140737488355328",
+          "minT": "84244988908047879131702341960157546248267426078237923/33193014548054437337944535746007566064287744",
+          "feasible_points": 1831,
+          "feasible_open_intervals": 1832
+        },
+        "strict": {
+          "maxE": "135015683154103256000877/140737488355328",
+          "minT": "12190541251764119447138192178634217795095107906052221/4644497034852517916447925640162156054839296",
+          "feasible_points": 1711,
+          "feasible_open_intervals": 1712
+        }
+      },
+      "seconds": 1.1486944950001998
+    },
+    {
+      "country": "Czechia",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 12355,
+      "endpoint_sha256": "50777c4dd26830a21b78a83b8f1bb46cf3f888778b91d5f97f1280e4862a7986",
+      "action_intervals": [
+        6106,
+        6118
+      ],
+      "unbounded_intervals": [
+        1637,
+        1637
+      ],
+      "upper_hull_line_count": 7391,
+      "original_lines": 21281,
+      "optima": {
+        "primary": {
+          "maxE": "135696782986160923645549/140737488355328",
+          "minT": "2972624149917228113247627266989067880625306956334407127451/1309060182895337683879382793635817309494166159360",
+          "feasible_points": 1784,
+          "feasible_open_intervals": 1785
+        },
+        "strict": {
+          "maxE": "135682253872385724159597/140737488355328",
+          "minT": "230532465042564460772603295898811808684890901778301/101450715870885700217408095225393866342400",
+          "feasible_points": 1782,
+          "feasible_open_intervals": 1783
+        }
+      },
+      "seconds": 1.2268585810006698
+    },
+    {
+      "country": "Denmark",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 4714,
+      "endpoint_sha256": "5e7a6df7d5714cc664222193d19293c195938ea0911c7476c81e5c7862e73fb5",
+      "action_intervals": [
+        3757,
+        3808
+      ],
+      "unbounded_intervals": [
+        1604,
+        1604
+      ],
+      "upper_hull_line_count": 4343,
+      "original_lines": 16094,
+      "optima": {
+        "primary": {
+          "maxE": "9757199895176397153895/70368744177664",
+          "minT": "6025816532189616716222478473625352443/158456325028528675187087900672",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        },
+        "strict": {
+          "maxE": "9757199895176397153895/70368744177664",
+          "minT": "6025816532189616716222478473625352443/158456325028528675187087900672",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        }
+      },
+      "seconds": 0.4007533220001278
+    },
+    {
+      "country": "Denmark",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 4091,
+      "endpoint_sha256": "78036bb50ba8ab58eccb13c11acddaa49afa664fd4fda7b97efebb57f87646ae",
+      "action_intervals": [
+        3545,
+        3556
+      ],
+      "unbounded_intervals": [
+        1604,
+        1604
+      ],
+      "upper_hull_line_count": 4276,
+      "original_lines": 16094,
+      "optima": {
+        "primary": {
+          "maxE": "8970488317772653265479/70368744177664",
+          "minT": "1413275609140628017662604614628068951/19807040628566084398385987584",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        },
+        "strict": {
+          "maxE": "8970488317772653265479/70368744177664",
+          "minT": "1413275609140628017662604614628068951/19807040628566084398385987584",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        }
+      },
+      "seconds": 0.4017613030000575
+    },
+    {
+      "country": "Estonia",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 6655,
+      "endpoint_sha256": "99edfc9d361c5a8dcea92fbaf1561504b0b9cec10df9f553f933da2c9503cc39",
+      "action_intervals": [
+        4424,
+        4430
+      ],
+      "unbounded_intervals": [
+        1933,
+        1933
+      ],
+      "upper_hull_line_count": 4424,
+      "original_lines": 16354,
+      "optima": {
+        "primary": {
+          "maxE": "24221818395406141712201/70368744177664",
+          "minT": "1014581439221614665746302965132224372532189025381295019/559124305918304986478466421285532167290486784",
+          "feasible_points": 1512,
+          "feasible_open_intervals": 1513
+        },
+        "strict": {
+          "maxE": "24164309206606417715017/70368744177664",
+          "minT": "1688679602926490733986036010235227766540447050380825646809/929819472836155022286850014124785814008913461248",
+          "feasible_points": 1508,
+          "feasible_open_intervals": 1509
+        }
+      },
+      "seconds": 0.7546717040004296
+    },
+    {
+      "country": "Estonia",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 6409,
+      "endpoint_sha256": "6c6dae4df17583d47d354b63e8e6c47d0d55a11e5f1c9ccb016d52990b721050",
+      "action_intervals": [
+        4327,
+        4333
+      ],
+      "unbounded_intervals": [
+        1933,
+        1933
+      ],
+      "upper_hull_line_count": 4359,
+      "original_lines": 16354,
+      "optima": {
+        "primary": {
+          "maxE": "24505980016226047344265/70368744177664",
+          "minT": "28695682948818019816375035043354827895088447031051123257495/17218204633960992010245063628218436453830055952384",
+          "feasible_points": 1557,
+          "feasible_open_intervals": 1558
+        },
+        "strict": {
+          "maxE": "24505980016226047344265/70368744177664",
+          "minT": "28695682948818019816375035043354827895088447031051123257495/17218204633960992010245063628218436453830055952384",
+          "feasible_points": 1557,
+          "feasible_open_intervals": 1558
+        }
+      },
+      "seconds": 0.7831775189997643
+    },
+    {
+      "country": "Finland",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 42168,
+      "endpoint_sha256": "3c1fab7ab8f374ea3896beb519e85f97534e27d5ae8991827d6c4b8aede3d542",
+      "action_intervals": [
+        61678,
+        61839
+      ],
+      "unbounded_intervals": [
+        14576,
+        14576
+      ],
+      "upper_hull_line_count": 33194,
+      "original_lines": 130793,
+      "optima": {
+        "primary": {
+          "maxE": "2910817535478948849631963/2251799813685248",
+          "minT": "3736043254599006185073929407266547859090311865040197693/598918915289313391993579304468174785329758208",
+          "feasible_points": 3981,
+          "feasible_open_intervals": 3982
+        },
+        "strict": {
+          "maxE": "2785954323457511392634523/2251799813685248",
+          "minT": "813737030649135030975950682202633146576485839838898039/113603352303467324200311376394990054105153536",
+          "feasible_points": 2525,
+          "feasible_open_intervals": 2526
+        }
+      },
+      "seconds": 4.7992416659999435
+    },
+    {
+      "country": "Finland",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 41672,
+      "endpoint_sha256": "95fe109ba200944fdff0363e09d3ec95e57d87f7796af253a62fe3700b04aaf9",
+      "action_intervals": [
+        60618,
+        60770
+      ],
+      "unbounded_intervals": [
+        14576,
+        14576
+      ],
+      "upper_hull_line_count": 33026,
+      "original_lines": 130793,
+      "optima": {
+        "primary": {
+          "maxE": "2902221755311104130411835/2251799813685248",
+          "minT": "46027008178708561116198658326148538174578511876811293/7938947108342319507539852168207269065916416",
+          "feasible_points": 3686,
+          "feasible_open_intervals": 3687
+        },
+        "strict": {
+          "maxE": "2778495157622857567680731/2251799813685248",
+          "minT": "11864311847404819511122562742200475235463838606963685242205/1813279292519809197344486338149977375586903916544",
+          "feasible_points": 2329,
+          "feasible_open_intervals": 2330
+        }
+      },
+      "seconds": 4.770925889999489
+    },
+    {
+      "country": "France",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 76308,
+      "endpoint_sha256": "5c664eba5907aa7fa69fd12328d21890b409d1b151bc813b68696121d16b1599",
+      "action_intervals": [
+        42088,
+        42644
+      ],
+      "unbounded_intervals": [
+        10804,
+        10804
+      ],
+      "upper_hull_line_count": 47185,
+      "original_lines": 134927,
+      "optima": {
+        "primary": {
+          "maxE": "17257447570062980279028197/4503599627370496",
+          "minT": "1712686049152954159601940893711385980839878293298971561/172749787344830623358660173957833312589316096",
+          "feasible_points": 10668,
+          "feasible_open_intervals": 10669
+        },
+        "strict": {
+          "maxE": "16331407989469878372664805/4503599627370496",
+          "minT": "306795196081822180288670826751781965561096342175253259/23111042775319218615959949946341688344576000",
+          "feasible_points": 4989,
+          "feasible_open_intervals": 4990
+        }
+      },
+      "seconds": 7.446556169999894
+    },
+    {
+      "country": "France",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 72520,
+      "endpoint_sha256": "97305825df2548c2d70b877e10328f279b8d6434a7b73b017305df2f67415615",
+      "action_intervals": [
+        40243,
+        40754
+      ],
+      "unbounded_intervals": [
+        10804,
+        10804
+      ],
+      "upper_hull_line_count": 46338,
+      "original_lines": 134927,
+      "optima": {
+        "primary": {
+          "maxE": "17180331284717955534500325/4503599627370496",
+          "minT": "264345091714143138756388453410602079575521989599429/31442733934391704481418642598544801792000",
+          "feasible_points": 9677,
+          "feasible_open_intervals": 9678
+        },
+        "strict": {
+          "maxE": "16222964949667511490825701/4503599627370496",
+          "minT": "111959384418253973733292571589399195380272397997646339/9285878551066072404228019400277218713141248",
+          "feasible_points": 4291,
+          "feasible_open_intervals": 4292
+        }
+      },
+      "seconds": 6.893924622000668
+    },
+    {
+      "country": "Germany",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 59972,
+      "endpoint_sha256": "143678433e818f3bf81e4f97fd2be7e5a8b20a9598082805b284a3ec2852bf96",
+      "action_intervals": [
+        29246,
+        29496
+      ],
+      "unbounded_intervals": [
+        7818,
+        7818
+      ],
+      "upper_hull_line_count": 36543,
+      "original_lines": 97045,
+      "optima": {
+        "primary": {
+          "maxE": "57302910059839842716463521/18014398509481984",
+          "minT": "120603694024204383749904836611628001024578109562745384019/20704290441065449161600081017021684855846469632",
+          "feasible_points": 6923,
+          "feasible_open_intervals": 6924
+        },
+        "strict": {
+          "maxE": "54675649075616162448287137/18014398509481984",
+          "minT": "482465384466524247170378136705585643062002791095555155/50614953242080741475124199862112858660667392",
+          "feasible_points": 928,
+          "feasible_open_intervals": 929
+        }
+      },
+      "seconds": 5.405872061999617
+    },
+    {
+      "country": "Germany",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 57642,
+      "endpoint_sha256": "ee71e9f561690474ba0fc3b90cf9816ad58753738298ca25ff038ef3f80bbb86",
+      "action_intervals": [
+        28353,
+        28585
+      ],
+      "unbounded_intervals": [
+        7818,
+        7818
+      ],
+      "upper_hull_line_count": 36065,
+      "original_lines": 97045,
+      "optima": {
+        "primary": {
+          "maxE": "57113225588261294810960289/18014398509481984",
+          "minT": "304744108167097327300938864580486475398831581328610708433/61730326980468959842027177752883195928790433792",
+          "feasible_points": 6148,
+          "feasible_open_intervals": 6149
+        },
+        "strict": {
+          "maxE": "54450773157764293644873121/18014398509481984",
+          "minT": "1057582259056925630536035942598875908057325450487179433/125433866967763169353258898086991098906935296",
+          "feasible_points": 491,
+          "feasible_open_intervals": 492
+        }
+      },
+      "seconds": 5.109432725000261
+    },
+    {
+      "country": "Greece",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 15930,
+      "endpoint_sha256": "d012f4a9b14b8230d09942b52ed6889a011166b19a9d7214d723896e0ff6d960",
+      "action_intervals": [
+        14453,
+        14626
+      ],
+      "unbounded_intervals": [
+        3714,
+        3714
+      ],
+      "upper_hull_line_count": 10531,
+      "original_lines": 36842,
+      "optima": {
+        "primary": {
+          "maxE": "49253324426883802647726759/144115188075855872",
+          "minT": "234339951543705406817158476633594875165675991235363063/419181342754146332543876686302347614878695424",
+          "feasible_points": 2077,
+          "feasible_open_intervals": 2078
+        },
+        "strict": {
+          "maxE": "44708038450410156043244327/144115188075855872",
+          "minT": "345708787667407369187048363949978097885044709261491/305249899796623421899959691023901555425280",
+          "feasible_points": 56,
+          "feasible_open_intervals": 58
+        }
+      },
+      "seconds": 1.5932583860003433
+    },
+    {
+      "country": "Greece",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 15251,
+      "endpoint_sha256": "563a31257dba038472634474737745595f1d8f717bc3e2a11ecc539694477d4c",
+      "action_intervals": [
+        13833,
+        14004
+      ],
+      "unbounded_intervals": [
+        3714,
+        3714
+      ],
+      "upper_hull_line_count": 10387,
+      "original_lines": 36842,
+      "optima": {
+        "primary": {
+          "maxE": "48960007416754285665028775/144115188075855872",
+          "minT": "7795721128240019918835650654694454255542080614761075/17465889281422763855994861929264483953278976",
+          "feasible_points": 1924,
+          "feasible_open_intervals": 1925
+        },
+        "strict": {
+          "maxE": null,
+          "minT": null,
+          "feasible_points": 0,
+          "feasible_open_intervals": 0
+        }
+      },
+      "seconds": 1.3771268020000207
+    },
+    {
+      "country": "Hungary",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 12197,
+      "endpoint_sha256": "6f25dc88a6604d0e3ad0ff355e3e86d2d0d1c7b02daee9de011a98c3b36daf58",
+      "action_intervals": [
+        6585,
+        6608
+      ],
+      "unbounded_intervals": [
+        1861,
+        1861
+      ],
+      "upper_hull_line_count": 7843,
+      "original_lines": 23816,
+      "optima": {
+        "primary": {
+          "maxE": "8166947367325967261121/4398046511104",
+          "minT": "240782982597300064779536450203241573839633165712870914047/38153809028657438389904884135851915479424696320",
+          "feasible_points": 2136,
+          "feasible_open_intervals": 2137
+        },
+        "strict": {
+          "maxE": "8131681870944852772513/4398046511104",
+          "minT": "330446285503689811165026097301098927648208656742287083/51698249572606784874618738769229546157768704",
+          "feasible_points": 2061,
+          "feasible_open_intervals": 2062
+        }
+      },
+      "seconds": 1.0648905170000944
+    },
+    {
+      "country": "Hungary",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 11987,
+      "endpoint_sha256": "aa45764e783c0f294437d59e73c2cdec7bbeebd6b18528ad510ccb6c109ffd75",
+      "action_intervals": [
+        6486,
+        6507
+      ],
+      "unbounded_intervals": [
+        1861,
+        1861
+      ],
+      "upper_hull_line_count": 7793,
+      "original_lines": 23816,
+      "optima": {
+        "primary": {
+          "maxE": "4082098459979377969307/2199023255552",
+          "minT": "324374616856895290306647094506034187912217294612104926789/53543370602458737634261799041588352685243891712",
+          "feasible_points": 2051,
+          "feasible_open_intervals": 2052
+        },
+        "strict": {
+          "maxE": "4082098459979377969307/2199023255552",
+          "minT": "324374616856895290306647094506034187912217294612104926789/53543370602458737634261799041588352685243891712",
+          "feasible_points": 2051,
+          "feasible_open_intervals": 2052
+        }
+      },
+      "seconds": 1.1254787260004377
+    },
+    {
+      "country": "Italy",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 26751,
+      "endpoint_sha256": "b18650279b2773da3aa04b7d7ef9c0f2a317ee044dca19cec4c2fe1042543a79",
+      "action_intervals": [
+        18596,
+        18846
+      ],
+      "unbounded_intervals": [
+        6656,
+        6656
+      ],
+      "upper_hull_line_count": 22115,
+      "original_lines": 73567,
+      "optima": {
+        "primary": {
+          "maxE": "34485645755965742891669735/18014398509481984",
+          "minT": "29006224409341597005454023218271034503/316912650057057350374175801344",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        },
+        "strict": {
+          "maxE": "34485645755965742891669735/18014398509481984",
+          "minT": "29006224409341597005454023218271034503/316912650057057350374175801344",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        }
+      },
+      "seconds": 2.0741848719999325
+    },
+    {
+      "country": "Italy",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 25140,
+      "endpoint_sha256": "07cca6d46fa4c9005ebbcce9236bab3d033664c624f59b0fc73b0bbfe25ad080",
+      "action_intervals": [
+        17730,
+        17868
+      ],
+      "unbounded_intervals": [
+        6656,
+        6656
+      ],
+      "upper_hull_line_count": 21753,
+      "original_lines": 73567,
+      "optima": {
+        "primary": {
+          "maxE": "34056665324665445802265863/18014398509481984",
+          "minT": "6558793257317551611641550459348373667/39614081257132168796771975168",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        },
+        "strict": {
+          "maxE": "34056665324665445802265863/18014398509481984",
+          "minT": "6558793257317551611641550459348373667/39614081257132168796771975168",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        }
+      },
+      "seconds": 2.087090387999524
+    },
+    {
+      "country": "Latvia",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 9116,
+      "endpoint_sha256": "e24162e93516cef03d27b71023f34be3cdae9315c0430c5a55e124ed31f97796",
+      "action_intervals": [
+        5107,
+        5119
+      ],
+      "unbounded_intervals": [
+        1666,
+        1666
+      ],
+      "upper_hull_line_count": 5955,
+      "original_lines": 20800,
+      "optima": {
+        "primary": {
+          "maxE": "64971430268150872223465/140737488355328",
+          "minT": "132155060019663452082648873251626399932331476313050926065/64297080218981664730996046033570631749245861888",
+          "feasible_points": 1918,
+          "feasible_open_intervals": 1919
+        },
+        "strict": {
+          "maxE": "64799395795392472170217/140737488355328",
+          "minT": "420137206759846737369491364364970400758453613040051620897/204195797601098031489712893422494324071757512704",
+          "feasible_points": 1911,
+          "feasible_open_intervals": 1912
+        }
+      },
+      "seconds": 0.889262515000155
+    },
+    {
+      "country": "Latvia",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 8736,
+      "endpoint_sha256": "c7343549df0591de82d95eba1e5cfbf785a1a9168c888e68036f999be836ad68",
+      "action_intervals": [
+        4907,
+        4918
+      ],
+      "unbounded_intervals": [
+        1666,
+        1666
+      ],
+      "upper_hull_line_count": 5860,
+      "original_lines": 20800,
+      "optima": {
+        "primary": {
+          "maxE": "66315724109154822434665/140737488355328",
+          "minT": "1417725423809853593677813951175662206671360454183521975111/768014055106061815928660435510104855130006355968",
+          "feasible_points": 2088,
+          "feasible_open_intervals": 2089
+        },
+        "strict": {
+          "maxE": "66315724109154822434665/140737488355328",
+          "minT": "1417725423809853593677813951175662206671360454183521975111/768014055106061815928660435510104855130006355968",
+          "feasible_points": 2088,
+          "feasible_open_intervals": 2089
+        }
+      },
+      "seconds": 0.8799181519998456
+    },
+    {
+      "country": "Lithuania",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 10030,
+      "endpoint_sha256": "ac4aed3e29f865b1203c678db39148b7e58528e84f7f7329c18d6e3ff0a447f9",
+      "action_intervals": [
+        5002,
+        5010
+      ],
+      "unbounded_intervals": [
+        1587,
+        1587
+      ],
+      "upper_hull_line_count": 6525,
+      "original_lines": 19916,
+      "optima": {
+        "primary": {
+          "maxE": "14070876834492508033277/35184372088832",
+          "minT": "288856399479248599778449391461491347813810944394881027/278563483775264926494294885518935733248720896",
+          "feasible_points": 2307,
+          "feasible_open_intervals": 2308
+        },
+        "strict": {
+          "maxE": "13758469216612720811101/35184372088832",
+          "minT": "363321275237864366479110820625982529989239843039500977/334358389997418300976788469137264925177020416",
+          "feasible_points": 2104,
+          "feasible_open_intervals": 2105
+        }
+      },
+      "seconds": 0.9091786689996297
+    },
+    {
+      "country": "Lithuania",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 9697,
+      "endpoint_sha256": "cde9bd2d6d606fc2e9ceb48705aa3f43c2e9606f0ae2814f98debd3c2b2cc4ba",
+      "action_intervals": [
+        4874,
+        4878
+      ],
+      "unbounded_intervals": [
+        1587,
+        1587
+      ],
+      "upper_hull_line_count": 6468,
+      "original_lines": 19916,
+      "optima": {
+        "primary": {
+          "maxE": "13877698131841864736237/35184372088832",
+          "minT": "634652805550250173427459642025678568769483552315891/658508861279099950138338523144420090445824",
+          "feasible_points": 2337,
+          "feasible_open_intervals": 2338
+        },
+        "strict": {
+          "maxE": "13877698131841864736237/35184372088832",
+          "minT": "65457991400052653889097151289635252070543067982739037/67901261591402504077635931364050182686638080",
+          "feasible_points": 2336,
+          "feasible_open_intervals": 2337
+        }
+      },
+      "seconds": 0.8170020890001979
+    },
+    {
+      "country": "Netherlands",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 3143,
+      "endpoint_sha256": "4706f9a551944cc38b72563127e0ea3629e2df047c2f6000cfb5d4841754cd9d",
+      "action_intervals": [
+        2503,
+        2512
+      ],
+      "unbounded_intervals": [
+        1287,
+        1287
+      ],
+      "upper_hull_line_count": 3090,
+      "original_lines": 11583,
+      "optima": {
+        "primary": {
+          "maxE": "6954319610916745742151/70368744177664",
+          "minT": "1428939855412428684311609480549756505/39614081257132168796771975168",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        },
+        "strict": {
+          "maxE": "6954319610916745742151/70368744177664",
+          "minT": "1428939855412428684311609480549756505/39614081257132168796771975168",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        }
+      },
+      "seconds": 0.2864694199997757
+    },
+    {
+      "country": "Netherlands",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 3050,
+      "endpoint_sha256": "7c166d8ad0bb2e4f5174a965ad9f9c736a2b9a8ad4ec4a368fd0487fe5154b2f",
+      "action_intervals": [
+        2472,
+        2475
+      ],
+      "unbounded_intervals": [
+        1287,
+        1287
+      ],
+      "upper_hull_line_count": 3026,
+      "original_lines": 11583,
+      "optima": {
+        "primary": {
+          "maxE": "6902414221035450702407/70368744177664",
+          "minT": "272043947681835361568514357173835785/4951760157141521099596496896",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        },
+        "strict": {
+          "maxE": "6902414221035450702407/70368744177664",
+          "minT": "272043947681835361568514357173835785/4951760157141521099596496896",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        }
+      },
+      "seconds": 0.3298512709998249
+    },
+    {
+      "country": "Poland",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 40967,
+      "endpoint_sha256": "5dd4934768c672b5e0d75b8ed3e245ba5bc154c8b0545b872ce439dc4f750c79",
+      "action_intervals": [
+        22309,
+        22419
+      ],
+      "unbounded_intervals": [
+        6770,
+        6770
+      ],
+      "upper_hull_line_count": 26801,
+      "original_lines": 85592,
+      "optima": {
+        "primary": {
+          "maxE": "816945135847466869024379/140737488355328",
+          "minT": "2531747363719002831895695663945602002083342319707891987/190639707176847924962996578936269489097932800",
+          "feasible_points": 14023,
+          "feasible_open_intervals": 14024
+        },
+        "strict": {
+          "maxE": "811501923179285534382971/140737488355328",
+          "minT": "719842070634801121036756598549320782381791228166803919/52609184837290008785352596039892531314425856",
+          "feasible_points": 13579,
+          "feasible_open_intervals": 13580
+        }
+      },
+      "seconds": 4.534196411999801
+    },
+    {
+      "country": "Poland",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 39883,
+      "endpoint_sha256": "71792b3b836395e12c5e076663a132fa36e77c603e901a898e9e2265a9c246b8",
+      "action_intervals": [
+        21555,
+        21639
+      ],
+      "unbounded_intervals": [
+        6770,
+        6770
+      ],
+      "upper_hull_line_count": 26708,
+      "original_lines": 85592,
+      "optima": {
+        "primary": {
+          "maxE": "815967023783710792735355/140737488355328",
+          "minT": "4913698356303913730924176185184456521621708493970083/387113135728350937988341092332620084150272",
+          "feasible_points": 14023,
+          "feasible_open_intervals": 14024
+        },
+        "strict": {
+          "maxE": "815967023783710792735355/140737488355328",
+          "minT": "4913698356303913730924176185184456521621708493970083/387113135728350937988341092332620084150272",
+          "feasible_points": 14023,
+          "feasible_open_intervals": 14024
+        }
+      },
+      "seconds": 4.504293953999877
+    },
+    {
+      "country": "Portugal",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 9150,
+      "endpoint_sha256": "69be59c3f60d1d5c043fa002dafee688da9e1f75857889eef86a44e4bb461c9b",
+      "action_intervals": [
+        6462,
+        6487
+      ],
+      "unbounded_intervals": [
+        1976,
+        1976
+      ],
+      "upper_hull_line_count": 6715,
+      "original_lines": 21853,
+      "optima": {
+        "primary": {
+          "maxE": "370149266028888008653841/562949953421312",
+          "minT": "4198446323207265032409810479810156273482031743563018059/9172906363094740261998024217386341117508714496",
+          "feasible_points": 2696,
+          "feasible_open_intervals": 2697
+        },
+        "strict": {
+          "maxE": "337584017121607085567569/562949953421312",
+          "minT": "6376206963439672378278023379795078049588105449213347/3113258534477232219514940604143827184254976",
+          "feasible_points": 557,
+          "feasible_open_intervals": 558
+        }
+      },
+      "seconds": 0.9621329669998886
+    },
+    {
+      "country": "Portugal",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 8964,
+      "endpoint_sha256": "d863c5693b1f133a0306e4e3d0cbc56ac2c8b3f56440b66c2f508f374a7d737b",
+      "action_intervals": [
+        6312,
+        6340
+      ],
+      "unbounded_intervals": [
+        1976,
+        1976
+      ],
+      "upper_hull_line_count": 6688,
+      "original_lines": 21853,
+      "optima": {
+        "primary": {
+          "maxE": "370034131453923300315409/562949953421312",
+          "minT": "1869698728659858145676989163836252021565605070958643/5001222960780331653235304313272334223933440",
+          "feasible_points": 2663,
+          "feasible_open_intervals": 2664
+        },
+        "strict": {
+          "maxE": "337390686009352663666449/562949953421312",
+          "minT": "41823770767208817378193189698880670768729287707870113/20802871974978641459055343834876577105051648",
+          "feasible_points": 491,
+          "feasible_open_intervals": 492
+        }
+      },
+      "seconds": 0.8986915359992054
+    },
+    {
+      "country": "Romania",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 25307,
+      "endpoint_sha256": "c67d51e928e13371c6772fb0cbc2860ff34625761f24469bededbc9a02e628d2",
+      "action_intervals": [
+        15394,
+        15468
+      ],
+      "unbounded_intervals": [
+        4537,
+        4537
+      ],
+      "upper_hull_line_count": 16257,
+      "original_lines": 57525,
+      "optima": {
+        "primary": {
+          "maxE": "130523299733819304706939/35184372088832",
+          "minT": "44779163294535842071040512505237506775516656376984501/11505814559788329098915896265391847325564928",
+          "feasible_points": 10377,
+          "feasible_open_intervals": 10378
+        },
+        "strict": {
+          "maxE": "130307747758424666549371/35184372088832",
+          "minT": "194262002829192847114125194870809183665558728285736093/49038205442033665847726205508354017146699776",
+          "feasible_points": 10315,
+          "feasible_open_intervals": 10316
+        }
+      },
+      "seconds": 3.0140095540000402
+    },
+    {
+      "country": "Romania",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 24576,
+      "endpoint_sha256": "3dee06dc9ad7c32cf866fd7f693c0765b532f2742533807293fa3c03e2152ead",
+      "action_intervals": [
+        14949,
+        15023
+      ],
+      "unbounded_intervals": [
+        4537,
+        4537
+      ],
+      "upper_hull_line_count": 16112,
+      "original_lines": 57525,
+      "optima": {
+        "primary": {
+          "maxE": "130349437396132082840155/35184372088832",
+          "minT": "3404771763936069998627606062209078015033722588422028235049/1034962110444322352922239821129839568682827644928",
+          "feasible_points": 10192,
+          "feasible_open_intervals": 10193
+        },
+        "strict": {
+          "maxE": "130349437396132082840155/35184372088832",
+          "minT": "2360137543717157732998929839301152893706927884996937/717154725082509440954565657530078666424320",
+          "feasible_points": 10191,
+          "feasible_open_intervals": 10192
+        }
+      },
+      "seconds": 2.9193251799997597
+    },
+    {
+      "country": "Slovakia",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 6527,
+      "endpoint_sha256": "e679364260432fd82d40fc1b98199b5054a64104c4c667a4332267e8f0b9e585",
+      "action_intervals": [
+        3884,
+        3907
+      ],
+      "unbounded_intervals": [
+        1003,
+        1003
+      ],
+      "upper_hull_line_count": 3803,
+      "original_lines": 13039,
+      "optima": {
+        "primary": {
+          "maxE": "7314420263715676174871/17592186044416",
+          "minT": "256348561351801854354248985613420354210892180217145539/201478637325246717750390153456275132751282176",
+          "feasible_points": 650,
+          "feasible_open_intervals": 651
+        },
+        "strict": {
+          "maxE": "7231560695790594326039/17592186044416",
+          "minT": "1151607387697416932010345369216704435845091739528459/887758795309815043855464719513847301406720",
+          "feasible_points": 606,
+          "feasible_open_intervals": 607
+        }
+      },
+      "seconds": 0.6112397790002433
+    },
+    {
+      "country": "Slovakia",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 6277,
+      "endpoint_sha256": "836a106921e57b894b1a34e4616c41ebaa40bdf0201e910b3afb135de7a99d1a",
+      "action_intervals": [
+        3637,
+        3654
+      ],
+      "unbounded_intervals": [
+        1003,
+        1003
+      ],
+      "upper_hull_line_count": 3768,
+      "original_lines": 13039,
+      "optima": {
+        "primary": {
+          "maxE": "7262065925806475032727/17592186044416",
+          "minT": "1686930093992199671437447395758712159768129346546789892277/1477727867915516862893297083455756370308392550400",
+          "feasible_points": 660,
+          "feasible_open_intervals": 661
+        },
+        "strict": {
+          "maxE": "7262065925806475032727/17592186044416",
+          "minT": "2003909337866094544759637682224696502106010566138883/1754394746480389799739812459520841826172928",
+          "feasible_points": 659,
+          "feasible_open_intervals": 660
+        }
+      },
+      "seconds": 0.6555872500002806
+    },
+    {
+      "country": "Slovenia",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 2476,
+      "endpoint_sha256": "62d814f6e85eabef27e7ce87abd8b4d490cc160199264ae1686585047b704af5",
+      "action_intervals": [
+        1841,
+        1847
+      ],
+      "unbounded_intervals": [
+        436,
+        436
+      ],
+      "upper_hull_line_count": 1601,
+      "original_lines": 5577,
+      "optima": {
+        "primary": {
+          "maxE": null,
+          "minT": null,
+          "feasible_points": 0,
+          "feasible_open_intervals": 0
+        },
+        "strict": {
+          "maxE": null,
+          "minT": null,
+          "feasible_points": 0,
+          "feasible_open_intervals": 0
+        }
+      },
+      "seconds": 0.16781324000021414
+    },
+    {
+      "country": "Slovenia",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 2226,
+      "endpoint_sha256": "9620749f3c3a1661d8e77f040abb86e598d61c8cf256be0843abc3e3ddfb3e4d",
+      "action_intervals": [
+        1554,
+        1563
+      ],
+      "unbounded_intervals": [
+        436,
+        436
+      ],
+      "upper_hull_line_count": 1567,
+      "original_lines": 5577,
+      "optima": {
+        "primary": {
+          "maxE": "66921768380225507347497/562949953421312",
+          "minT": "2657278775270812157540256326011409/309485009821345068724781056",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        },
+        "strict": {
+          "maxE": "66921768380225507347497/562949953421312",
+          "minT": "2657278775270812157540256326011409/309485009821345068724781056",
+          "feasible_points": 1,
+          "feasible_open_intervals": 0
+        }
+      },
+      "seconds": 0.1640861659998336
+    },
+    {
+      "country": "Spain",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 55650,
+      "endpoint_sha256": "8cc6aabdb36c68aa0e3ba3310510d815fc030d6756cf15f41f050e3b018e29e4",
+      "action_intervals": [
+        38506,
+        39241
+      ],
+      "unbounded_intervals": [
+        9484,
+        9484
+      ],
+      "upper_hull_line_count": 37344,
+      "original_lines": 113360,
+      "optima": {
+        "primary": {
+          "maxE": "3172491268176370322925609585/1152921504606846976",
+          "minT": "48811037935294593352995115800933099045281627977769329/6914208062943504144138725660712668483289088",
+          "feasible_points": 9831,
+          "feasible_open_intervals": 9832
+        },
+        "strict": {
+          "maxE": "2740424834292296408289469041/1152921504606846976",
+          "minT": "45805832511824523678973105168471142481070976558744257/3231727667341113873100234668539612730753024",
+          "feasible_points": 851,
+          "feasible_open_intervals": 852
+        }
+      },
+      "seconds": 5.645064055999683
+    },
+    {
+      "country": "Spain",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 54568,
+      "endpoint_sha256": "0fa52ef34529f3dc286bb1a48c9bd2b48cdd14ac269b59b0539d7903dc2a4542",
+      "action_intervals": [
+        37891,
+        38568
+      ],
+      "unbounded_intervals": [
+        9484,
+        9484
+      ],
+      "upper_hull_line_count": 37075,
+      "original_lines": 113360,
+      "optima": {
+        "primary": {
+          "maxE": "3165900898651843954081129073/1152921504606846976",
+          "minT": "464116222038294279992580467202991718101195458444856525/69585213162088742417887713028342964805435392",
+          "feasible_points": 9486,
+          "feasible_open_intervals": 9487
+        },
+        "strict": {
+          "maxE": "2736575231154542316802794097/1152921504606846976",
+          "minT": "577648962813114024546121553128313572307402411332525521/42190568680918998634471004418127925935603712",
+          "feasible_points": 758,
+          "feasible_open_intervals": 759
+        }
+      },
+      "seconds": 5.801887099999476
+    },
+    {
+      "country": "Sweden",
+      "rate": 0.18,
+      "pass_all": true,
+      "exact_endpoints": 58191,
+      "endpoint_sha256": "60ac0c6b30b05ec5ebf7d812d5e2de0328cfbb6065fce5e8c6e154c668f68372",
+      "action_intervals": [
+        87442,
+        87808
+      ],
+      "unbounded_intervals": [
+        21861,
+        21861
+      ],
+      "upper_hull_line_count": 45623,
+      "original_lines": 165243,
+      "optima": {
+        "primary": {
+          "maxE": "4643999012776932958341985/2251799813685248",
+          "minT": "2530206434162179169052905047022867236980085856612428863/232025275404861361435598143861083022972420096",
+          "feasible_points": 3008,
+          "feasible_open_intervals": 3009
+        },
+        "strict": {
+          "maxE": "4456913671476140969704705/2251799813685248",
+          "minT": "536699464564248078877613205032267586225446717523755/42485354080477320733896881607983134408704",
+          "feasible_points": 1438,
+          "feasible_open_intervals": 1439
+        }
+      },
+      "seconds": 6.33859346600002
+    },
+    {
+      "country": "Sweden",
+      "rate": 0.27,
+      "pass_all": true,
+      "exact_endpoints": 57747,
+      "endpoint_sha256": "19bbe7eb5250b10c90a54b078585c7dbfaf69e581446eff985ec816d52c3b0e5",
+      "action_intervals": [
+        86723,
+        87105
+      ],
+      "unbounded_intervals": [
+        21861,
+        21861
+      ],
+      "upper_hull_line_count": 45430,
+      "original_lines": 165243,
+      "optima": {
+        "primary": {
+          "maxE": "4638823379540971154933537/2251799813685248",
+          "minT": "449230333752904365729274200644623375795348192427509483/44758605070620337067700991704201191728611328",
+          "feasible_points": 3028,
+          "feasible_open_intervals": 3029
+        },
+        "strict": {
+          "maxE": "4451374727485320983981921/2251799813685248",
+          "minT": "14226292305631343967040555921122003411847125671899941329821/1207776652217676967474054012490328977340322807808",
+          "feasible_points": 1351,
+          "feasible_open_intervals": 1352
+        }
+      },
+      "seconds": 6.172680119000688
+    }
+  ]
+}

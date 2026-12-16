@@ -1,0 +1,9 @@
+{
+  "screened_country_coefficients": 1128,
+  "matched_feasible_accounts": 382,
+  "independently_replayed_matrix_sha256": "f82ee0744c2eb30c6b72f5fbc993a42645ebb09264917f9b940198a02c36497d",
+  "feasible_comparisons": 162,
+  "infeasible_comparisons": 234,
+  "verified_witness_sums": 162,
+  "distinct_milp_problems": 90
+}

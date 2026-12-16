@@ -1,0 +1,4 @@
+scenario,minimum_failures,baseline_E,failed_countries
+grazing_plus10pct,0,31680713615.665623,
+grazing_minus10pct,1,31684799222.870365,Slovakia
+crop_minus5_transition_plus5pct,1,31680713615.665623,Belgium

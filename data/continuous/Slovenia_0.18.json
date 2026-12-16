@@ -1,0 +1,45 @@
+{
+  "country": "Slovenia",
+  "rate": 0.18,
+  "positive": false,
+  "units": 429,
+  "unique_endpoints": 2476,
+  "exact_endpoint_sha256": "62d814f6e85eabef27e7ce87abd8b4d490cc160199264ae1686585047b704af5",
+  "canonical_intervals": 1841,
+  "band_intervals": 1847,
+  "unbounded_canonical_intervals": 436,
+  "unbounded_band_intervals": 436,
+  "domain_fully_enumerated": true,
+  "domain": "beta=0",
+  "evaluated_closed_points": 1,
+  "evaluated_open_cells": 0,
+  "seconds": 0.10290351800085773,
+  "targets": {
+    "primary": [
+      96917399.14261702,
+      202418.9193392,
+      266568065.36535734
+    ],
+    "strict": [
+      96917399.14261702,
+      202456.23113,
+      283842859.88249457
+    ]
+  },
+  "results": {
+    "primary": {
+      "maxE": null,
+      "minT": null,
+      "feasible_points": 0,
+      "feasible_open_intervals": 0
+    },
+    "strict": {
+      "maxE": null,
+      "minT": null,
+      "feasible_points": 0,
+      "feasible_open_intervals": 0
+    }
+  },
+  "anchor_rate": 0.27,
+  "anchor_beta": 0.0
+}

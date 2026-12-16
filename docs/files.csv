@@ -1,0 +1,258 @@
+path,contents,producer,check_or_caller
+.gitattributes,Line-ending rules for exact scientific files,,
+.gitignore,Local files excluded from Git,,
+LICENSE,MIT terms for original code,,
+LICENSES/CC-BY-4.0.txt,License for original documentation and outputs,,
+LICENSES/CC0-1.0.txt,Source-data public-domain dedication,,
+LICENSES/README.md,License allocation by material,,
+LICENSES/third-party.md,Source and software attribution,,
+README.md,Reproduction instructions and Colab link,,
+SCIENTIFIC_SHA256SUMS.txt,Checksums for scientific files,,code/reproduce.py
+certificates/Frozen_Baselines.csv,"National baselines, maxima and regional membership",,code/verify_coefficients.py;code/verify_breadth.py;code/check.py
+certificates/MANIFEST_SHA256.csv,Identities of the original certificate files,,code/consolidate.py
+certificates/alternative_best_witnesses.csv,National policies under alternative payment schedules,,code/consolidate.py;code/verify_coefficients.py
+certificates/assignments.npz,Policy and planner action allocations,,code/verify_coefficients.py
+certificates/continuous/continuous_complete_verification.json,Independent continuous bounds and policy checks,,code/check_continuous_records.py;code/verify_continuous.py
+certificates/continuous/continuous_full_verification.json,Country-rate geometry and objective checks,,code/check_continuous_records.py;code/verify_continuous.py
+certificates/dominance_summary.csv,Dominated-action counts by payment base,,code/consolidate.py;code/verify_coefficients.py
+certificates/dominance_witnesses.npz,Action pairs establishing strict dominance,,code/verify_coefficients.py;code/verify_additional.py
+certificates/final_EU23.csv,National accounts for two reference policies,,code/verify_coefficients.py;code/consolidate.py
+certificates/final_recentered_participation.csv,Participation shortfalls after entitlement subtraction,,code/verify_additional.py;code/consolidate.py
+certificates/fixed_allocation_accounts.csv,Payment accounts at fixed reference allocations,,code/verify_coefficients.py;code/consolidate.py
+certificates/frontiers/completions.csv,National rates completing frontier policies,,code/certify_frontiers.py
+certificates/frontiers/rectangles.csv,Belgian exclusion rectangles and unbounded regions,,code/certify_frontiers.py
+certificates/frontiers/routes.csv,Construction and exclusion routes for 744 cases,,code/certify_frontiers.py
+certificates/group_accounts.csv,EU23 and regional aggregate accounts,,code/consolidate.py
+certificates/hull_certificates.npz,Arrays supporting all-price envelope calculations,,code/verify_coefficients.py
+certificates/matched_alternative.csv,Planner bounds for alternative payment policies,,code/verify_coefficients.py
+certificates/matched_final_alternative.csv,Planner bounds for final reference comparisons,,code/verify_coefficients.py
+certificates/old_and_new_robustness.csv,Response compliance of reference constructions,,code/consolidate.py;code/verify_coefficients.py
+certificates/policies.csv,National policy candidates and allocation keys,,code/verify_coefficients.py
+certificates/price_groups.csv,Policies by target and climate-rate cap,,code/price_groups.py;code/certify_frontiers.py;code/architecture_accounts.py
+certificates/robust_carbon_outer.csv,Outer climate-only intervals for 19 countries,,code/verify_coefficients.py;code/verify_breadth.py
+certificates/safeguard_frontier_checks.csv,Response checks of Belgian-floor constructions,,tests/test_safeguard.py;code/verify_safeguard.py
+certificates/safeguard_frontier_policies.csv,Policies attaining relaxed Belgian-floor frontiers,,code/verify_safeguard.py;code/certify_frontiers.py
+certificates/safeguard_independent_verification.json,Independent Belgian-floor sensitivity checks,,code/verify_safeguard.py
+certificates/screen_bounds.json,Separation weights and payment-base exclusion bounds,,code/verify_coefficients.py;code/verify_additional.py
+certificates/sensitivity/ClimateOnly_Alpha_Witnesses.csv,Climate-only policies at three biodiversity targets,,code/verify_matrices.py;code/consolidate.py
+certificates/sensitivity/Independent_Breadth_Sensitivity.csv,Coverage and preliminary program-count bounds,,code/consolidate.py
+certificates/sensitivity/Independent_Sensitivity.csv,Finnish and Swedish separation margins,,code/verify_additional.py;code/consolidate.py
+certificates/support_regions.json,Supporting-rate regions and action allocations,,code/verify_coefficients.py
+certificates/verification.json,Recorded policy and resource certificate checks,,code/verify_coefficients.py
+certificates/verified_exclusions.csv,Separation bounds and all-rate exclusions,,code/verify_coefficients.py
+certificates/verified_matched.csv,Planner bounds and attained ecological totals,,code/verify_coefficients.py;code/consolidate.py
+certificates/verified_policy_bands.csv,Policy guarantees and payment ranges,,code/verify_coefficients.py;code/consolidate.py
+code/architecture_accounts.py,Policy accounts and secondary menu optimization,,code/reproduce.py
+code/belgium_economic_diagnostic.py,Belgian fixed-rate land-value ceiling,,code/verify_matrices.py
+code/certify_frontiers.py,Exact bounds and policies for 744 cases,,code/reproduce.py
+code/check.py,Input identities and finite mathematical examples,,code/reproduce.py
+code/check_architecture_tables.py,Reconcile national and aggregate policy accounts,,code/reproduce.py
+code/check_comparison_records.py,Check selections and objective sums,,code/reproduce.py
+code/check_component_tables.py,Check scenario failure totals,,code/reproduce.py
+code/check_continuous_records.py,Check continuous records against exact certificates,,code/reproduce.py
+code/check_primary_frontier.py,Enumerate coverage and verify complete policies,,code/reproduce.py
+code/check_reach_records.py,Check policies across 14–23 payment countries,,code/reproduce.py
+code/check_sensitivity_tables.py,Check attained sensitivity panels,,code/reproduce.py
+code/check_weighted_costs.py,Check unequal national operating costs,,code/reproduce.py
+code/component_stress.py,Recalculate safeguards after component changes,,code/reproduce.py
+code/consolidate.py,Build tables and reconcile financial accounts,,code/reproduce.py
+code/constructive_search.py,Construct additional feasible sensitivity policies,,code/reproduce.py
+code/continuous_beta.py,Optimize continuous biodiversity coefficients exactly,,code/reproduce.py
+code/controlled_comparison.py,Optimize assignment within finite coefficient menus,,code/reproduce.py
+code/finalize_results.py,Assemble attained frontiers and target comparisons,,code/reproduce.py
+code/fixed_groups.py,Certify the fixed regional policy,,code/verify_matrices.py
+code/guarantees.py,Optimize canonical and guaranteed land value,,code/reproduce.py
+code/identify_support.py,Verify required payment countries and exclusions,,code/reproduce.py
+code/independent_sensitivity.py,Construct sensitivity intervals through pairwise inequalities,,code/reproduce.py
+code/inverse_payments.py,Bound payments preserving every land-use choice,,code/reproduce.py
+code/price_groups.py,Verify climate-rate coverage and feasible policies,,code/verify_matrices.py
+code/reach_resistance.py,Optimize failure counts over payment-country counts,,code/reproduce.py
+code/rebuild.py,Rebuild the database from original batches,,
+code/reproduce.py,Run Quick or Core and archive results,,
+code/resistance.py,Select policies before component changes,,code/reproduce.py
+code/safeguard_sensitivity.py,Recalculate Belgian land-value-floor sensitivity,,code/reproduce.py
+code/scenario_order.py,Check component identities and tie orders,,code/reproduce.py
+code/tables.py,Format principal results and frontier tables,,code/reproduce.py
+code/verify_additional.py,"Check exclusions, participation and rate neighborhoods",,code/verify_matrices.py
+code/verify_architecture_accounts.py,Verify accounts and finite-menu optima independently,,code/reproduce.py
+code/verify_breadth.py,Construct exact climate-only response envelopes,,code/verify_matrices.py
+code/verify_coefficients.py,"Verify policy, transfer and resource certificates",,code/verify_matrices.py
+code/verify_continuous.py,Verify continuous optima with independent envelopes,,code/reproduce.py
+code/verify_controlled.py,Verify finite-menu comparisons with binary programs,,code/reproduce.py
+code/verify_guarantees.py,Verify both continuous land-value objectives,,code/reproduce.py
+code/verify_inverse.py,Verify support intervals and payment bounds,,code/reproduce.py
+code/verify_matrices.py,Coordinate source-matrix verification,,code/reproduce.py
+code/verify_menus.py,Rebuild finite menus from declared anchors,,code/reproduce.py
+code/verify_resistance.py,Verify policy failure bounds independently,,code/reproduce.py
+code/verify_safeguard.py,Verify Belgian floor sensitivity independently,,code/reproduce.py
+code/verify_weak_exclusions.py,Check impossibility allowing favorable exact ties,,code/verify_matrices.py
+code/weighted_costs.py,Calculate unequal-cost bounds and policies,,code/reproduce.py
+data/aggregate_accounts.csv,EU23 accounts for two reference policies,code/consolidate.py,
+data/alternative_policies.csv,Policies for alternative payment schedules,code/consolidate.py,
+data/architecture/architecture_response_summary.csv,Aggregate response bounds for each policy,code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/architecture_summary.csv,Canonical outcomes for 11 policies,code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/architecture_transitions.csv,"Changes in rates, programs and actions",code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/archived_floor_comparison.csv,Recalculated and stored policy guarantees,code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/canonical_assignments.npz,Canonical national action selections,code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/canonical_land_use_counts.csv,Action counts by country and policy,code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/country_accounts.csv,"National economic, ecological and payment accounts",code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/policies.csv,National rates for 11 policies,code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/response_accounts.csv,National outcome and payment bounds,code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/secondary_candidates.csv,119 feasible secondary policy options,code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/secondary_certificates.json,Finite-menu choices and optimality certificates,code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/secondary_menu_counts.csv,Candidate counts by country,code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/architecture/verification.json,Policy-account consistency checks,code/architecture_accounts.py,code/verify_architecture_accounts.py;code/check_architecture_tables.py
+data/breadth.csv,National and common program minima,code/finalize_results.py,
+data/climate_only_witnesses.csv,Climate-only policies at three targets,code/consolidate.py,
+data/component_stress/component_identity.csv,Residuals in economic and climate identities,code/component_stress.py,code/check_component_tables.py
+data/component_stress/country_stress.csv,National guarantees and scenario failure indicators,code/component_stress.py,code/check_component_tables.py
+data/component_stress/stress_summary.csv,Aggregate failures by policy and scenario,code/component_stress.py,code/check_component_tables.py
+data/component_stress/verification.json,Component-scenario consistency checks,code/component_stress.py,code/check_component_tables.py
+data/continuous/Austria_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Austria_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Belgium_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Belgium_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Bulgaria_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Bulgaria_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Croatia_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Croatia_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Czechia_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Czechia_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Denmark_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Denmark_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Estonia_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Estonia_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Finland_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Finland_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/France_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/France_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Germany_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Germany_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Greece_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Greece_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Hungary_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Hungary_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Italy_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Italy_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Latvia_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Latvia_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Lithuania_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Lithuania_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Netherlands_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Netherlands_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Poland_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Poland_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Portugal_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Portugal_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Romania_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Romania_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Slovakia_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Slovakia_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Slovenia_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Slovenia_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Spain_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Spain_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Sweden_0.18.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/Sweden_0.27.json,"National intervals, bounds and selected policies",code/continuous_beta.py,code/verify_continuous.py
+data/continuous/continuous_coverage.csv,Endpoint and feasible-cell counts,code/continuous_beta.py,code/verify_continuous.py;code/check_continuous_records.py
+data/continuous/continuous_policies.csv,Selected national rates and feasible accounts,code/continuous_beta.py,code/verify_continuous.py;code/check_continuous_records.py
+data/continuous/continuous_summary.csv,"Aggregate values, transfer bounds and gaps",code/continuous_beta.py,code/verify_continuous.py;code/check_continuous_records.py
+data/continuous/continuous_summary.json,Exact optima and aggregate selection records,code/continuous_beta.py,code/verify_continuous.py;code/check_continuous_records.py
+data/controlled/candidate_accounts.csv,382 feasible finite-menu candidate accounts,code/controlled_comparison.py,code/verify_controlled.py;code/check_comparison_records.py
+data/controlled/chosen_policies.csv,Candidate selections for finite-menu comparisons,code/controlled_comparison.py,code/verify_controlled.py;code/check_comparison_records.py
+data/controlled/comparisons.csv,396 assignment comparisons and objective values,code/controlled_comparison.py,code/verify_controlled.py;code/check_comparison_records.py
+data/controlled/controlled_verification.json,Independent finite-menu optimization checks,code/verify_controlled.py,
+data/controlled/inverse_deviations.csv,Adverse deviations excluding lower payments,code/inverse_payments.py,code/verify_inverse.py
+data/controlled/inverse_floors.csv,Safeguard checks for fixed-allocation payment bounds,code/inverse_payments.py,code/verify_inverse.py
+data/controlled/inverse_intervals.csv,Exact support intervals and feasible coefficients,code/inverse_payments.py,code/verify_inverse.py
+data/controlled/inverse_summary.csv,Fixed-allocation payment bounds and savings,code/inverse_payments.py,code/verify_inverse.py
+data/controlled/inverse_verification.json,Independent fixed-allocation payment checks,code/verify_inverse.py,
+data/controlled/menu_coverage.csv,Candidate counts by country and rate,code/controlled_comparison.py,code/verify_controlled.py;code/check_comparison_records.py
+data/dominance_diagnostics.csv,Dominated-action counts and shares,code/consolidate.py,
+data/ecological_guarantees.csv,National targets and response-band guarantees,code/consolidate.py,
+data/exclusion_sensitivity.csv,Separation margins by biodiversity target,code/consolidate.py,code/verify_additional.py
+data/facts.json,"Population, accounts, exclusions and final counts",code/consolidate.py;code/finalize_results.py,
+data/financial_accounts.csv,"Entitlement, transfer and participation accounts",code/consolidate.py,
+data/fixed_groups/fixed_group_policies.csv,"Regional rates, payments and national floors",code/fixed_groups.py,tests/test_fixed_groups.py
+data/fixed_groups/fixed_group_response_checks.csv,National guarantees and response-band margins,code/fixed_groups.py,tests/test_fixed_groups.py
+data/fixed_groups/fixed_group_verification.json,Regional exclusions and 19-program construction,code/fixed_groups.py,tests/test_fixed_groups.py
+data/frontiers/computed_regions.json,Exact target and floor support regions,code/certify_frontiers.py,tests/test_results.py;code/finalize_results.py
+data/frontiers/frontiers.csv,744 attained bounds and policy keys,code/certify_frontiers.py,tests/test_results.py;code/finalize_results.py
+data/frontiers/germany.json,German wide-band biodiversity ceiling,code/certify_frontiers.py,tests/test_results.py;code/finalize_results.py
+data/guarantees/national_check.csv,Exact national canonical and maximin optima,code/guarantees.py,code/verify_guarantees.py;tests/test_results.py
+data/guarantees/summary.csv,Eight assignment gains and switching countries,code/guarantees.py,code/verify_guarantees.py;tests/test_results.py
+data/payoff_band_frontiers.csv,Program minima by target and response band,code/finalize_results.py,
+data/policies.csv,"National rates, outcomes and allocation identifiers",code/consolidate.py,
+data/price_groups/belgium_economic_ceiling.json,Belgian fixed-rate land-value ceiling,code/belgium_economic_diagnostic.py,tests/test_regression.py
+data/price_groups/climate_ceiling_certificate.json,Belgian exclusion at rates of 0.269 or more,code/price_groups.py,code/check_primary_frontier.py
+data/price_groups/price_group_frontier.csv,Attained rate-cap and program-count frontiers,code/price_groups.py;code/finalize_results.py,
+data/price_groups/price_group_policy_checks.csv,National response checks of complete policies,code/price_groups.py,tests/test_regression.py
+data/price_groups/price_group_verification.json,Coverage and primary program-count checks,code/price_groups.py,tests/test_regression.py
+data/price_regions.csv,Climate-only outer intervals for Figure 1,code/consolidate.py,
+data/reach/belgium_exclusion.csv,Belgian scenario ceilings and shortfalls,code/reach_resistance.py,code/identify_support.py;code/check_reach_records.py
+data/reach/reach_frontier.csv,Failure bounds for 14–23 payment countries,code/reach_resistance.py,code/identify_support.py;code/check_reach_records.py
+data/reach/reach_selections.csv,National policies at each program count,code/reach_resistance.py,code/identify_support.py;code/check_reach_records.py
+data/resistance/resistance_candidates.csv,Evaluated candidates and reference policies,code/resistance.py,code/verify_resistance.py;code/check_comparison_records.py
+data/resistance/resistance_frontier.csv,Best outcomes under scenario failure caps,code/resistance.py,code/verify_resistance.py;code/check_comparison_records.py
+data/resistance/resistance_grid.csv,Attempted coefficients and baseline feasibility,code/resistance.py,code/verify_resistance.py;code/check_comparison_records.py
+data/resistance/resistance_national.csv,National candidate guarantees and scenario deficits,code/resistance.py,code/verify_resistance.py;code/check_comparison_records.py
+data/resistance/resistance_objective_rounding.csv,Exact and rounded objective comparisons,code/resistance.py,code/verify_resistance.py;code/check_comparison_records.py
+data/resistance/resistance_recourse.csv,Failures after reselecting policies by scenario,code/resistance.py,code/verify_resistance.py;code/check_comparison_records.py
+data/resistance/resistance_selections.csv,Selected national options and rates,code/resistance.py,code/verify_resistance.py;code/check_comparison_records.py
+data/resistance/resistance_severity.csv,"Failure counts, countries and deficit magnitudes",code/resistance.py,code/verify_resistance.py;code/check_comparison_records.py
+data/resistance/resistance_upper_certificate.csv,Policy attaining the failure-count bound,code/verify_resistance.py,code/reach_resistance.py;code/check_reach_records.py
+data/resistance/resistance_verification.json,Independent failure bounds and policy checks,code/verify_resistance.py,code/reach_resistance.py;code/check_reach_records.py
+data/resistance/resistance_zero_certificate.csv,Zero-payment failures establishing compulsory programs,code/verify_resistance.py,code/reach_resistance.py;code/check_reach_records.py
+data/resource_bounds.csv,Planner opportunity-cost and gain bounds,code/consolidate.py,
+data/robustness_history.csv,Response compliance of reference policies,code/consolidate.py,
+data/safeguard_analysis.json,Belgian bounds and relaxed-floor constructions,code/safeguard_sensitivity.py,tests/test_safeguard.py;code/verify_safeguard.py
+data/safeguard_frontier.csv,Attained Belgian-floor sensitivity minima,code/finalize_results.py,tests/test_safeguard.py
+data/scope.csv,"Model coverage, regions and reference totals",code/consolidate.py,
+data/sensitivity_v7/final_results/final_summary.json,Completed sensitivity panel summary,code/finalize_results.py,code/check_sensitivity_tables.py
+data/sensitivity_v7/final_results/fixed_partition_final.csv,Attained regional and free-group minima,code/finalize_results.py,code/check_sensitivity_tables.py
+data/sensitivity_v7/final_results/leave_one_country_out_final.csv,Attained minima after country omissions,code/finalize_results.py,code/check_sensitivity_tables.py
+data/sensitivity_v7/final_results/mechanism_example.json,Exact three-country allocations and program counts,code/finalize_results.py,code/check_sensitivity_tables.py
+data/sensitivity_v7/final_results/scenario_frontier_final.csv,Attained target and floor sensitivity minima,code/finalize_results.py,code/check_sensitivity_tables.py
+data/sensitivity_v7/results/administrative_cost_envelopes.csv,Cost intervals and minimizing rate counts,code/independent_sensitivity.py,
+data/sensitivity_v7/results/exact_scenario_intervals.json,Country climate-only intervals by requirement,code/independent_sensitivity.py,
+data/sensitivity_v7/results/existing_policy_scenario_checks.csv,National response checks under changed requirements,code/independent_sensitivity.py,
+data/sensitivity_v7/results/existing_policy_scenario_summary.csv,Feasibility and counts for existing policies,code/independent_sensitivity.py,
+data/sensitivity_v7/results/fixed_partition_lower_bounds.csv,Regional coverage bounds and restricting countries,code/independent_sensitivity.py,
+data/sensitivity_v7/results/independent_anchor_certificates.json,Belgian and Slovenian regional exclusions,code/independent_sensitivity.py,
+data/sensitivity_v7/results/independent_coverage_lower_bounds.csv,Program-count bounds and candidate rates,code/independent_sensitivity.py,
+data/sensitivity_v7/results/independent_envelope_counts.csv,Unit support segments and national cells,code/independent_sensitivity.py,
+data/sensitivity_v7/results/independent_interval_comparison.csv,Agreement of independently constructed intervals,code/independent_sensitivity.py,
+data/sensitivity_v7/results/independent_summary.json,Independent sensitivity calculation summary,code/independent_sensitivity.py,
+data/sensitivity_v7/results/leave_one_country_out.csv,Preliminary bounds after country omissions,code/independent_sensitivity.py,
+data/sensitivity_v7/results/scenario_frontier_initial_bounds.csv,Initial lower and upper sensitivity bounds,code/independent_sensitivity.py,
+data/sensitivity_v7/search_results/new_policy_checks.csv,National checks of trial constructions,code/constructive_search.py,code/certify_frontiers.py
+data/sensitivity_v7/search_results/new_policy_summary.csv,Trial feasibility and payment counts,code/constructive_search.py,code/certify_frontiers.py
+data/sensitivity_v7/search_results/new_policy_witnesses.csv,Country rates in trial constructions,code/constructive_search.py,code/certify_frontiers.py
+data/sensitivity_v7/search_results/search_log.csv,"Country, rate and feasibility search records",code/constructive_search.py,code/certify_frontiers.py
+data/sensitivity_v7/search_results/search_summary.json,Constructive search coverage and timing,code/constructive_search.py,code/certify_frontiers.py
+data/sensitivity_v7/search_results/stronger_fixed_group_anchors.json,Additional regional rate restrictions,code/constructive_search.py,code/certify_frontiers.py
+data/subgroup_accounts.csv,Separate EU23 and regional accounts,code/consolidate.py,
+data/weighted_costs/cost_lines.csv,Operating-cost lines and Slovenian program status,code/weighted_costs.py,code/check_weighted_costs.py
+data/weighted_costs/country_checks.csv,Guarantees for unequal-cost attaining policies,code/weighted_costs.py,code/check_weighted_costs.py
+data/weighted_costs/coverage_bounds.json,"Unequal-cost exclusions, probes and policy keys",code/weighted_costs.py,code/check_weighted_costs.py
+docs/data.md,Data definitions and numerical conventions,,
+docs/files.csv,Complete file contents and calculation index,,
+docs/results.md,Article results and reproduction commands,,
+figures/draw.py,Draw seven vector figures,,
+figures/requirements.txt,Optional plotting dependencies,,
+inputs/SOURCE.json,"Source citation, license and database identity",,code/reproduce.py
+inputs/checksums.sha256,Checksums for initial inputs,,code/check.py
+inputs/eu23_coefficients.sqlite.gz.part01,"Compressed analytical database, first part",,code/check.py;code/verify_matrices.py;code/rebuild.py
+inputs/eu23_coefficients.sqlite.gz.part02,"Compressed analytical database, second part",,code/check.py;code/verify_matrices.py;code/rebuild.py
+inputs/policy_identifiers.csv,Policy identifiers and certificate allocation keys,,code/consolidate.py
+notebooks/reproduce.ipynb,"Automatic download, computation and results export",,
+requirements.txt,Pinned numerical package versions,,
+results/reference.json,Reference values for regression checks,,tests/test_regression.py
+tests/test_breadth.py,Finite tests of all-price coverage,,code/check.py
+tests/test_fixed_groups.py,Regional policy and finite-example tests,,code/check.py
+tests/test_price_groups.py,Shared-rate coverage and exclusion tests,,code/check.py
+tests/test_regression.py,Compare generated results with reference values,,code/reproduce.py
+tests/test_response_edges.py,"Tests of ties, endpoints and scope conditions",,code/reproduce.py
+tests/test_results.py,Check frontier counts and guarantee optima,,code/reproduce.py
+tests/test_safeguard.py,Check Belgian floor frontier and policies,,code/reproduce.py
+tests/test_theory.py,"Participation, dominance and resource examples",,code/check.py

@@ -1,0 +1,14 @@
+{
+  "source_sha256": "f82ee0744c2eb30c6b72f5fbc993a42645ebb09264917f9b940198a02c36497d",
+  "countries": 23,
+  "units": 87644,
+  "architectures": 11,
+  "technologies_including_baseline": 9,
+  "technology_floor_combinations": 17,
+  "country_response_checks": 12903,
+  "summary_records": 561,
+  "baseline_all_compliant": true,
+  "longdouble_epsilon": "1.084202172485504434e-19",
+  "runtime_seconds": 21.21651200499946,
+  "scope": "Unchanged-coefficient portability; no reoptimization or perturbed optimum claim."
+}

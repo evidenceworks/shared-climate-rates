@@ -1,0 +1,129 @@
+{
+  "country_count": 3,
+  "action_count_per_unit": 3,
+  "constructions": [
+    {
+      "construction": "one_rate",
+      "country": "A",
+      "lambda": "1/20",
+      "beta": "1",
+      "best_actions": [
+        1
+      ],
+      "E_min": "10",
+      "B_min": "1",
+      "C_min": "0",
+      "compliant": true
+    },
+    {
+      "construction": "one_rate",
+      "country": "B",
+      "lambda": "1/20",
+      "beta": "2",
+      "best_actions": [
+        2
+      ],
+      "E_min": "1",
+      "B_min": "1",
+      "C_min": "1",
+      "compliant": true
+    },
+    {
+      "construction": "one_rate",
+      "country": "C",
+      "lambda": "1/20",
+      "beta": "2",
+      "best_actions": [
+        2
+      ],
+      "E_min": "1",
+      "B_min": "1",
+      "C_min": "1",
+      "compliant": true
+    },
+    {
+      "construction": "free_two",
+      "country": "A",
+      "lambda": "1/20",
+      "beta": "1",
+      "best_actions": [
+        1
+      ],
+      "E_min": "10",
+      "B_min": "1",
+      "C_min": "0",
+      "compliant": true
+    },
+    {
+      "construction": "free_two",
+      "country": "B",
+      "lambda": "2",
+      "beta": "0",
+      "best_actions": [
+        2
+      ],
+      "E_min": "1",
+      "B_min": "1",
+      "C_min": "1",
+      "compliant": true
+    },
+    {
+      "construction": "free_two",
+      "country": "C",
+      "lambda": "2",
+      "beta": "0",
+      "best_actions": [
+        2
+      ],
+      "E_min": "1",
+      "B_min": "1",
+      "C_min": "1",
+      "compliant": true
+    },
+    {
+      "construction": "fixed_two",
+      "country": "A",
+      "lambda": "1/20",
+      "beta": "1",
+      "best_actions": [
+        1
+      ],
+      "E_min": "10",
+      "B_min": "1",
+      "C_min": "0",
+      "compliant": true
+    },
+    {
+      "construction": "fixed_two",
+      "country": "B",
+      "lambda": "1/20",
+      "beta": "2",
+      "best_actions": [
+        2
+      ],
+      "E_min": "1",
+      "B_min": "1",
+      "C_min": "1",
+      "compliant": true
+    },
+    {
+      "construction": "fixed_two",
+      "country": "C",
+      "lambda": "2",
+      "beta": "0",
+      "best_actions": [
+        2
+      ],
+      "E_min": "1",
+      "B_min": "1",
+      "C_min": "1",
+      "compliant": true
+    }
+  ],
+  "certified_counts": {
+    "one_rate": 3,
+    "free_two": 1,
+    "fixed_two": 2
+  },
+  "lower_bound_proof": "A has empty F and H=[0,1/10); B,C have F=(1,infinity), H=[0,infinity). Boundary ties fail universal compliance."
+}

@@ -1,0 +1,15 @@
+{
+  "source_sha256": "f82ee0744c2eb30c6b72f5fbc993a42645ebb09264917f9b940198a02c36497d",
+  "alternate_rate_exclusions": {
+    "inconsistent_bounds": 20,
+    "parallel_dominance": 3
+  },
+  "strictly_positive_necessary_country_coefficients": 19,
+  "zero_coefficient_witnesses": 4,
+  "verified_canonical_units": 87644,
+  "country_band_combinations": 69,
+  "adverse_unit_actions_verified": 445,
+  "lower_saving": 30691010.41978723,
+  "upper_saving": 30691011.37018219,
+  "remaining_gap": 0.9503949581448332
+}

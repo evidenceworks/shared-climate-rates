@@ -1,0 +1,35 @@
+{
+  "upper_climate_only": 9,
+  "upper_with_Slovenia_climate_only": 5,
+  "fixed_possible_climate_only": [
+    "Denmark",
+    "Italy",
+    "Netherlands",
+    "Slovenia"
+  ],
+  "closed_endpoint_outer_bound": true,
+  "low_cutoff": "269/1000",
+  "second_fixed_cutoff": "2520086288011463/3632588777198715",
+  "rational_probes": 78,
+  "two_rate_outer_masks": 46,
+  "witnesses": [
+    {
+      "policy": "fixed",
+      "K": 19,
+      "other_complements": 19,
+      "slovenian_complement": 0
+    },
+    {
+      "policy": "flexible_with_Slovenia_payment",
+      "K": 14,
+      "other_complements": 13,
+      "slovenian_complement": 1
+    },
+    {
+      "policy": "flexible_without_Slovenia_payment",
+      "K": 18,
+      "other_complements": 18,
+      "slovenian_complement": 0
+    }
+  ]
+}

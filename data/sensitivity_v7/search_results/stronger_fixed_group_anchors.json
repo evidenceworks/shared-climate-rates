@@ -1,0 +1,22 @@
+[
+  {
+    "scenario": "alpha_0",
+    "country": "Slovenia",
+    "boundary_country": "Romania",
+    "cutoff": "2263560043889613/3578129253578834",
+    "upper_E": "53203208765231315205033/562949953421312",
+    "removed_actions": 4093,
+    "minimum_advantage": "1142942337/68719476736",
+    "fixed_CEE_coverage": 2
+  },
+  {
+    "scenario": "alpha_025",
+    "country": "Slovenia",
+    "boundary_country": "Bulgaria",
+    "cutoff": "4677965573265287/7303172348618550",
+    "upper_E": "53024950137876402396073/562949953421312",
+    "removed_actions": 4100,
+    "minimum_advantage": "1142942337/68719476736",
+    "fixed_CEE_coverage": 1
+  }
+]

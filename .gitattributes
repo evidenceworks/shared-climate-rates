@@ -1,0 +1,3 @@
+# Preserve the bytes of numerical inputs, programs and manifests.
+* -text
+*.md text eol=lf

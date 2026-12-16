@@ -1,0 +1,11 @@
+K,continuous_lower_bound,witness_worst,finite_menu_size,E,C,T,union_training,training_countries,additional_complements,search_nodes,crop_minus10pct,crop_plus10pct,forest_minus10pct,forest_plus10pct,transition_minus10pct,transition_plus10pct,climate_h10,climate_h30,grazing_plus10pct,grazing_minus10pct,crop_minus5_transition_plus5pct
+14,2,2,238,29539243691.76271,43220962678.60306,79841765345.90192,5,Belgium|Czechia|Portugal|Slovakia|Sweden,,171,2,2,0,2,1,2,0,1,1,1,1
+15,2,2,238,30576269366.781834,42334096336.5356,81831332870.92787,5,Belgium|Poland|Portugal|Slovakia|Sweden,Czechia,7899,2,2,0,2,1,1,0,1,1,1,1
+16,1,1,238,29533812900.115322,43195771161.71003,84813260042.22173,2,Belgium|Portugal,Czechia|Slovakia,1632,1,1,0,1,0,1,0,1,1,0,1
+17,1,1,238,30537524676.32917,42362194011.18121,84595955611.16621,2,Belgium|Poland,Czechia|Portugal|Slovakia,2221,1,1,0,1,0,1,0,1,1,0,1
+18,1,1,238,30845644637.0951,41931255786.503624,88240674789.19113,2,Belgium|Poland,Czechia|Portugal|Romania|Slovakia,2430,1,1,0,1,0,1,0,1,1,0,1
+19,1,1,238,31089597414.780144,41426532587.44163,87892981778.05768,2,Belgium|Poland,Czechia|Italy|Portugal|Romania|Slovakia,2862,1,1,0,1,0,1,0,1,1,0,1
+20,1,1,238,31147454295.93265,41356184066.70905,89426895204.25206,2,Belgium|Poland,Bulgaria|Czechia|Italy|Portugal|Romania|Slovakia,2980,1,1,0,1,0,1,0,1,1,0,1
+21,1,1,238,31163174203.708527,41338429680.28919,90615391994.15239,2,Belgium|Poland,Bulgaria|Croatia|Czechia|Italy|Portugal|Romania|Slovakia,2804,1,1,0,1,0,1,0,1,1,0,1
+22,1,1,238,31163174203.708527,41338429680.28919,90615734057.88658,2,Belgium|Poland,Bulgaria|Croatia|Czechia|Denmark|Italy|Portugal|Romania|Slovakia,2209,1,1,0,1,0,1,0,1,1,0,1
+23,1,1,238,31163174203.708527,41338429680.28919,90616092072.92242,2,Belgium|Poland,Bulgaria|Croatia|Czechia|Denmark|Italy|Netherlands|Portugal|Romania|Slovakia,1228,1,1,0,1,0,1,0,1,1,0,1

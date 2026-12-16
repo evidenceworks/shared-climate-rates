@@ -1,0 +1,58 @@
+{
+  "tested_binary_rates": [
+    0.18,
+    0.9482048292535914
+  ],
+  "database_sha256": "f82ee0744c2eb30c6b72f5fbc993a42645ebb09264917f9b940198a02c36497d",
+  "countries_forced_positive": [
+    "Austria",
+    "Belgium",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Poland",
+    "Slovenia",
+    "Spain",
+    "Sweden"
+  ],
+  "countries_forced_zero_at_K14": [
+    "Bulgaria",
+    "Croatia",
+    "Czechia",
+    "Denmark",
+    "Italy",
+    "Netherlands",
+    "Portugal",
+    "Romania",
+    "Slovakia"
+  ],
+  "necessary_crop_plus_failures": [
+    "Czechia",
+    "Portugal"
+  ],
+  "upper_count_by_scenario": {
+    "baseline": 0,
+    "crop_minus10pct": 2,
+    "crop_plus10pct": 2,
+    "forest_minus10pct": 0,
+    "forest_plus10pct": 2,
+    "transition_minus10pct": 1,
+    "transition_plus10pct": 2,
+    "climate_h10": 0,
+    "climate_h30": 1,
+    "grazing_plus10pct": 1,
+    "grazing_minus10pct": 1,
+    "crop_minus5_transition_plus5pct": 1
+  },
+  "minimax_count_for_fixed_rates_and_continuous_nonnegative_beta": 2,
+  "K": 14,
+  "national_scenario_cells_recomputed": 3156,
+  "max_relative_minimum_discrepancy": 2.0905818039206377e-16,
+  "unit_evaluations_affected_by_membership_bracket": 0,
+  "independent_arithmetic_eps": "1.084202172485504434e-19"
+}

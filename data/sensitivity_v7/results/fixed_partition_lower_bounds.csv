@@ -1,0 +1,10 @@
+scenario,group,n,maximum_climate_only_coverage,complement_lower_bound,climate_price_witness,anchor,cutoff
+alpha_0,CEE-11,11,3,8,0.6901203850097063,Slovenia,2520086288011463/3632588777198715
+alpha_0,Other twelve countries,12,4,8,0.1345,Belgium,269/1000
+alpha_0,Total,23,7,16,,both,
+alpha_025,CEE-11,11,2,9,0.6770334997736384,Slovenia,2520086288011463/3632588777198715
+alpha_025,Other twelve countries,12,4,8,0.2577935153539994,Belgium,269/1000
+alpha_025,Total,23,6,17,,both,
+primary,CEE-11,11,1,10,0.43970044701921585,Slovenia,2520086288011463/3632588777198715
+primary,Other twelve countries,12,3,9,0.2113422190095866,Belgium,269/1000
+primary,Total,23,4,19,,both,

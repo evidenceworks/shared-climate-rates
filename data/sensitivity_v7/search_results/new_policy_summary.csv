@@ -1,0 +1,7 @@
+construction,scenario,expected_countries,verified_countries,complete,failed_countries,distinct_rates,positive_B
+alpha025_common,alpha_025,23,22,False,Belgium,1,17
+alpha025_free2,alpha_025,23,22,False,Belgium,2,11
+alpha0_CEE_fixed,alpha_0,23,23,True,,2,17
+alpha025_CEE_fixed,alpha_025,23,22,False,Belgium,2,17
+Eplus1_common,economic_floor_plus_1pct,23,22,False,Belgium,1,19
+without_Belgium_common,primary,22,22,True,,1,17

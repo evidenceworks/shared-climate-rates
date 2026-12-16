@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+outputs/
+outputs.zip
+runs/
+reproduction_runs/
+release/
+*.sqlite
+*.sqlite.gz
+*.zip
+*.run.json
+.env
+.DS_Store
+Thumbs.db

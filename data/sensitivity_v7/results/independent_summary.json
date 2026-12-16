@@ -1,0 +1,71 @@
+{
+  "source_sha256": "f82ee0744c2eb30c6b72f5fbc993a42645ebb09264917f9b940198a02c36497d",
+  "source_unchanged": true,
+  "seconds": 44.6912337800004,
+  "countries": 23,
+  "units": 87644,
+  "scenarios": [
+    [
+      "alpha_0",
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      "alpha_025",
+      0.025,
+      0.0,
+      0.0
+    ],
+    [
+      "primary",
+      0.05,
+      0.0,
+      0.0
+    ],
+    [
+      "economic_floor_minus_1pct",
+      0.05,
+      -0.01,
+      0.0
+    ],
+    [
+      "economic_floor_plus_1pct",
+      0.05,
+      0.01,
+      0.0
+    ],
+    [
+      "climate_floor_minus_1pct",
+      0.05,
+      0.0,
+      -0.01
+    ],
+    [
+      "climate_floor_plus_1pct",
+      0.05,
+      0.0,
+      0.01
+    ]
+  ],
+  "independent_interval_comparisons": 69,
+  "all_comparisons_equal": true,
+  "source_components": [
+    "country",
+    "sdu",
+    "scenario_id",
+    "biodiversity",
+    "carbon",
+    "forestry_value",
+    "grazing_value",
+    "grazing_methane",
+    "cropland_value",
+    "transition_cost",
+    "net_econ_value",
+    "net_ghg_co2e"
+  ],
+  "loco_exact": 134,
+  "loco_cases": 161,
+  "policy_checks": 13041,
+  "interpretation": "Lower bounds use exact intervals plus regional impossibility. Initial upper bounds only reuse complete verified released constructions. They are not unrestricted optimizations."
+}

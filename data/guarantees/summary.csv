@@ -1,0 +1,9 @@
+objective,target,fixed,free,gain,pct,switch
+canonical,primary,32484681909.81621,32511725128.68665,27043218.870438,0.0832491416893514,Bulgaria|Croatia|Czechia|Hungary|Lithuania|Poland|Romania|Slovakia
+canonical,B_only,31525972550.024082,31549656116.878407,23683566.854325,0.07512398488815822,Bulgaria|Croatia|Czechia|Hungary|Lithuania|Poland|Romania|Slovakia
+canonical,C_only,31526185542.86588,31615026667.480698,88841124.614819,0.2818010586597053,Austria|Bulgaria|France|Germany|Greece|Portugal|Spain|Sweden
+canonical,strict,31525972550.024082,31526400262.588867,427712.5647829995,0.0013566990331680435,Bulgaria
+maximin,primary,32476352594.93109,32504961069.66837,28608474.737278998,0.08809017162150225,Bulgaria|Croatia|Czechia|Hungary|Lithuania|Poland|Romania|Slovakia
+maximin,B_only,31518031051.834244,31542799369.539783,24768317.705543,0.07858459706702259,Bulgaria|Croatia|Czechia|Hungary|Lithuania|Poland|Romania|Slovakia
+maximin,C_only,31518499651.02498,31607456897.16094,88957246.135963,0.2822382001710228,Austria|Bulgaria|France|Germany|Greece|Portugal|Spain|Sweden
+maximin,strict,31518031051.834244,31518788052.298443,757000.4641989996,0.002401801251334654,Bulgaria

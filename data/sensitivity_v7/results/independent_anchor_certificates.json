@@ -1,0 +1,23 @@
+{
+  "Belgium_primary": {
+    "country": "Belgium",
+    "cutoff": "269/1000",
+    "upper_E": "7706896976768661497699/70368744177664",
+    "removed_actions": 6408,
+    "minimum_advantage": "131052337103/17179869184"
+  },
+  "Belgium_relaxed": {
+    "country": "Belgium",
+    "cutoff": "7041538292980413/16550383595507368",
+    "upper_E": "6468250700546296449995/70368744177664",
+    "removed_actions": 6945,
+    "minimum_advantage": "131052337103/17179869184"
+  },
+  "Slovenia": {
+    "country": "Slovenia",
+    "cutoff": "2520086288011463/3632588777198715",
+    "upper_E": "50581859941100262407081/562949953421312",
+    "removed_actions": 4132,
+    "minimum_advantage": "1142942337/68719476736"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "seconds": 127.7136407729995,
+  "source_sha256": "f82ee0744c2eb30c6b72f5fbc993a42645ebb09264917f9b940198a02c36497d",
+  "source_unchanged": true,
+  "construction_summary": [
+    {
+      "construction": "alpha025_common",
+      "scenario": "alpha_025",
+      "expected_countries": 23,
+      "verified_countries": 22,
+      "complete": false,
+      "failed_countries": "Belgium",
+      "distinct_rates": 1,
+      "positive_B": 17
+    },
+    {
+      "construction": "alpha025_free2",
+      "scenario": "alpha_025",
+      "expected_countries": 23,
+      "verified_countries": 22,
+      "complete": false,
+      "failed_countries": "Belgium",
+      "distinct_rates": 2,
+      "positive_B": 11
+    },
+    {
+      "construction": "alpha0_CEE_fixed",
+      "scenario": "alpha_0",
+      "expected_countries": 23,
+      "verified_countries": 23,
+      "complete": true,
+      "failed_countries": "",
+      "distinct_rates": 2,
+      "positive_B": 17
+    },
+    {
+      "construction": "alpha025_CEE_fixed",
+      "scenario": "alpha_025",
+      "expected_countries": 23,
+      "verified_countries": 22,
+      "complete": false,
+      "failed_countries": "Belgium",
+      "distinct_rates": 2,
+      "positive_B": 17
+    },
+    {
+      "construction": "Eplus1_common",
+      "scenario": "economic_floor_plus_1pct",
+      "expected_countries": 23,
+      "verified_countries": 22,
+      "complete": false,
+      "failed_countries": "Belgium",
+      "distinct_rates": 1,
+      "positive_B": 19
+    },
+    {
+      "construction": "without_Belgium_common",
+      "scenario": "primary",
+      "expected_countries": 22,
+      "verified_countries": 22,
+      "complete": true,
+      "failed_countries": "",
+      "distinct_rates": 1,
+      "positive_B": 17
+    }
+  ],
+  "scope": "Exhaustive exact beta cells at the declared fixed climate rates. Whole-policy witnesses provide upper bounds; global exactness requires independent coverage and exclusion lower bounds."
+}

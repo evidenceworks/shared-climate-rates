@@ -1,0 +1,429 @@
+{
+  "country": "Slovenia",
+  "rate": 0.27,
+  "positive": false,
+  "units": 429,
+  "unique_endpoints": 2226,
+  "exact_endpoint_sha256": "9620749f3c3a1661d8e77f040abb86e598d61c8cf256be0843abc3e3ddfb3e4d",
+  "canonical_intervals": 1554,
+  "band_intervals": 1563,
+  "unbounded_canonical_intervals": 436,
+  "unbounded_band_intervals": 436,
+  "domain_fully_enumerated": true,
+  "domain": "beta=0",
+  "evaluated_closed_points": 1,
+  "evaluated_open_cells": 0,
+  "seconds": 0.09746363599970209,
+  "targets": {
+    "primary": [
+      96917399.14261702,
+      202418.9193392,
+      266568065.36535734
+    ],
+    "strict": [
+      96917399.14261702,
+      202456.23113,
+      283842859.88249457
+    ]
+  },
+  "results": {
+    "primary": {
+      "maxE": {
+        "beta_lower": "0",
+        "beta_upper": "0",
+        "point": true,
+        "E_numerator": 1070748294083608117559952,
+        "denominator": 9007199254740992,
+        "B_numerator": 1823566530331643947311,
+        "C_numerator": 2556636517776793030128256,
+        "A_numerator": 286433299821328490627072,
+        "floors_numerators": [
+          1070714858801429085864592,
+          1823563614151806033199,
+          2556629195997156836668032
+        ],
+        "transfer_infimum": "2657278775270812157540256326011409/309485009821345068724781056",
+        "transfer_infimum_attained": true,
+        "witness": {
+          "beta_fraction": "0",
+          "beta": 0.0,
+          "accounts": {
+            "E": 118876940.966973,
+            "B": 202456.554891,
+            "C": 283843672.7633279,
+            "A": 31800484.448099963,
+            "T": 8586130.80098699
+          },
+          "accounts_exact": {
+            "E": "66921768380225507347497/562949953421312",
+            "B": "1823566530331643947311/9007199254740992",
+            "C": "19973722795131195547877/70368744177664",
+            "A": "4370625302449470377/137438953472",
+            "T": "2657278775270812157540256326011409/309485009821345068724781056"
+          },
+          "floors_exact": [
+            "66919678675089317866537/562949953421312",
+            "1823563614151806033199/9007199254740992",
+            "19973665593727787786469/70368744177664"
+          ],
+          "exact_pass": {
+            "primary": true,
+            "strict": true
+          },
+          "guarded_floors": [
+            118873228.904962,
+            202456.23113,
+            283842859.88249457
+          ],
+          "guarded_pass": {
+            "primary": true,
+            "strict": true
+          },
+          "guarded_all_bands": [
+            {
+              "band": 0.0,
+              "floors": [
+                118876940.966973,
+                202456.554891,
+                283843672.7633279
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            },
+            {
+              "band": 1e-06,
+              "floors": [
+                118876940.966973,
+                202456.554891,
+                283843672.7633279
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            },
+            {
+              "band": 0.0001,
+              "floors": [
+                118873228.904962,
+                202456.23113,
+                283842859.88249457
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            }
+          ],
+          "assignment_sha256": "5282001951c3379e1bff9cb43a996a160c2a400bcbd17a4d0c65c7cc32146915",
+          "stored_float_assignment_sha256": "5282001951c3379e1bff9cb43a996a160c2a400bcbd17a4d0c65c7cc32146915",
+          "stored_float_same_allocation": true,
+          "admitted_actions": 781,
+          "transfer_gap_above_infimum": 0.0,
+          "objective": "maxE"
+        }
+      },
+      "minT": {
+        "beta_lower": "0",
+        "beta_upper": "0",
+        "point": true,
+        "E_numerator": 1070748294083608117559952,
+        "denominator": 9007199254740992,
+        "B_numerator": 1823566530331643947311,
+        "C_numerator": 2556636517776793030128256,
+        "A_numerator": 286433299821328490627072,
+        "floors_numerators": [
+          1070714858801429085864592,
+          1823563614151806033199,
+          2556629195997156836668032
+        ],
+        "transfer_infimum": "2657278775270812157540256326011409/309485009821345068724781056",
+        "transfer_infimum_attained": true,
+        "witness": {
+          "beta_fraction": "0",
+          "beta": 0.0,
+          "accounts": {
+            "E": 118876940.966973,
+            "B": 202456.554891,
+            "C": 283843672.7633279,
+            "A": 31800484.448099963,
+            "T": 8586130.80098699
+          },
+          "accounts_exact": {
+            "E": "66921768380225507347497/562949953421312",
+            "B": "1823566530331643947311/9007199254740992",
+            "C": "19973722795131195547877/70368744177664",
+            "A": "4370625302449470377/137438953472",
+            "T": "2657278775270812157540256326011409/309485009821345068724781056"
+          },
+          "floors_exact": [
+            "66919678675089317866537/562949953421312",
+            "1823563614151806033199/9007199254740992",
+            "19973665593727787786469/70368744177664"
+          ],
+          "exact_pass": {
+            "primary": true,
+            "strict": true
+          },
+          "guarded_floors": [
+            118873228.904962,
+            202456.23113,
+            283842859.88249457
+          ],
+          "guarded_pass": {
+            "primary": true,
+            "strict": true
+          },
+          "guarded_all_bands": [
+            {
+              "band": 0.0,
+              "floors": [
+                118876940.966973,
+                202456.554891,
+                283843672.7633279
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            },
+            {
+              "band": 1e-06,
+              "floors": [
+                118876940.966973,
+                202456.554891,
+                283843672.7633279
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            },
+            {
+              "band": 0.0001,
+              "floors": [
+                118873228.904962,
+                202456.23113,
+                283842859.88249457
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            }
+          ],
+          "assignment_sha256": "5282001951c3379e1bff9cb43a996a160c2a400bcbd17a4d0c65c7cc32146915",
+          "stored_float_assignment_sha256": "5282001951c3379e1bff9cb43a996a160c2a400bcbd17a4d0c65c7cc32146915",
+          "stored_float_same_allocation": true,
+          "admitted_actions": 781,
+          "transfer_gap_above_infimum": 0.0,
+          "objective": "minT"
+        }
+      },
+      "feasible_points": 1,
+      "feasible_open_intervals": 0
+    },
+    "strict": {
+      "maxE": {
+        "beta_lower": "0",
+        "beta_upper": "0",
+        "point": true,
+        "E_numerator": 1070748294083608117559952,
+        "denominator": 9007199254740992,
+        "B_numerator": 1823566530331643947311,
+        "C_numerator": 2556636517776793030128256,
+        "A_numerator": 286433299821328490627072,
+        "floors_numerators": [
+          1070714858801429085864592,
+          1823563614151806033199,
+          2556629195997156836668032
+        ],
+        "transfer_infimum": "2657278775270812157540256326011409/309485009821345068724781056",
+        "transfer_infimum_attained": true,
+        "witness": {
+          "beta_fraction": "0",
+          "beta": 0.0,
+          "accounts": {
+            "E": 118876940.966973,
+            "B": 202456.554891,
+            "C": 283843672.7633279,
+            "A": 31800484.448099963,
+            "T": 8586130.80098699
+          },
+          "accounts_exact": {
+            "E": "66921768380225507347497/562949953421312",
+            "B": "1823566530331643947311/9007199254740992",
+            "C": "19973722795131195547877/70368744177664",
+            "A": "4370625302449470377/137438953472",
+            "T": "2657278775270812157540256326011409/309485009821345068724781056"
+          },
+          "floors_exact": [
+            "66919678675089317866537/562949953421312",
+            "1823563614151806033199/9007199254740992",
+            "19973665593727787786469/70368744177664"
+          ],
+          "exact_pass": {
+            "primary": true,
+            "strict": true
+          },
+          "guarded_floors": [
+            118873228.904962,
+            202456.23113,
+            283842859.88249457
+          ],
+          "guarded_pass": {
+            "primary": true,
+            "strict": true
+          },
+          "guarded_all_bands": [
+            {
+              "band": 0.0,
+              "floors": [
+                118876940.966973,
+                202456.554891,
+                283843672.7633279
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            },
+            {
+              "band": 1e-06,
+              "floors": [
+                118876940.966973,
+                202456.554891,
+                283843672.7633279
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            },
+            {
+              "band": 0.0001,
+              "floors": [
+                118873228.904962,
+                202456.23113,
+                283842859.88249457
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            }
+          ],
+          "assignment_sha256": "5282001951c3379e1bff9cb43a996a160c2a400bcbd17a4d0c65c7cc32146915",
+          "stored_float_assignment_sha256": "5282001951c3379e1bff9cb43a996a160c2a400bcbd17a4d0c65c7cc32146915",
+          "stored_float_same_allocation": true,
+          "admitted_actions": 781,
+          "transfer_gap_above_infimum": 0.0,
+          "objective": "maxE"
+        }
+      },
+      "minT": {
+        "beta_lower": "0",
+        "beta_upper": "0",
+        "point": true,
+        "E_numerator": 1070748294083608117559952,
+        "denominator": 9007199254740992,
+        "B_numerator": 1823566530331643947311,
+        "C_numerator": 2556636517776793030128256,
+        "A_numerator": 286433299821328490627072,
+        "floors_numerators": [
+          1070714858801429085864592,
+          1823563614151806033199,
+          2556629195997156836668032
+        ],
+        "transfer_infimum": "2657278775270812157540256326011409/309485009821345068724781056",
+        "transfer_infimum_attained": true,
+        "witness": {
+          "beta_fraction": "0",
+          "beta": 0.0,
+          "accounts": {
+            "E": 118876940.966973,
+            "B": 202456.554891,
+            "C": 283843672.7633279,
+            "A": 31800484.448099963,
+            "T": 8586130.80098699
+          },
+          "accounts_exact": {
+            "E": "66921768380225507347497/562949953421312",
+            "B": "1823566530331643947311/9007199254740992",
+            "C": "19973722795131195547877/70368744177664",
+            "A": "4370625302449470377/137438953472",
+            "T": "2657278775270812157540256326011409/309485009821345068724781056"
+          },
+          "floors_exact": [
+            "66919678675089317866537/562949953421312",
+            "1823563614151806033199/9007199254740992",
+            "19973665593727787786469/70368744177664"
+          ],
+          "exact_pass": {
+            "primary": true,
+            "strict": true
+          },
+          "guarded_floors": [
+            118873228.904962,
+            202456.23113,
+            283842859.88249457
+          ],
+          "guarded_pass": {
+            "primary": true,
+            "strict": true
+          },
+          "guarded_all_bands": [
+            {
+              "band": 0.0,
+              "floors": [
+                118876940.966973,
+                202456.554891,
+                283843672.7633279
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            },
+            {
+              "band": 1e-06,
+              "floors": [
+                118876940.966973,
+                202456.554891,
+                283843672.7633279
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            },
+            {
+              "band": 0.0001,
+              "floors": [
+                118873228.904962,
+                202456.23113,
+                283842859.88249457
+              ],
+              "passes": {
+                "primary": true,
+                "strict": true
+              }
+            }
+          ],
+          "assignment_sha256": "5282001951c3379e1bff9cb43a996a160c2a400bcbd17a4d0c65c7cc32146915",
+          "stored_float_assignment_sha256": "5282001951c3379e1bff9cb43a996a160c2a400bcbd17a4d0c65c7cc32146915",
+          "stored_float_same_allocation": true,
+          "admitted_actions": 781,
+          "transfer_gap_above_infimum": 0.0,
+          "objective": "minT"
+        }
+      },
+      "feasible_points": 1,
+      "feasible_open_intervals": 0
+    }
+  },
+  "anchor_rate": 0.27,
+  "anchor_beta": 0.0
+}

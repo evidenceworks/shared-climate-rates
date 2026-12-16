@@ -1,0 +1,15 @@
+{
+  "frontier_rows": 147,
+  "fixed_partition_rows": 9,
+  "loco_rows": 483,
+  "loco_country_q_cases": 161,
+  "loco_closed_country_q_cases": 161,
+  "Belgian_floor_rows": 105,
+  "bands": [
+    0.0,
+    1e-06,
+    0.0001
+  ],
+  "unresolved": [],
+  "scope": "Attained minima at the specified targets, response bands and rate limits."
+}
