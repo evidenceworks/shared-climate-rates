@@ -52,13 +52,19 @@ def canonical(d,lam,beta):
     pc,pb,u,guard=utilities(d,lam,beta)
     near=u.max(axis=1)[:,None]-u<=2*guard[:,None]
     selected=np.argmax(u,axis=1).astype(np.int16)
-    refined=0;ties=0;multi=0
+    multiple=near.sum(axis=1)>1
+    multi=int(multiple.sum())
+    first=np.argmax(near,axis=1)
+    identical=multiple.copy()
+    ix=np.arange(len(selected))
+    for key in ('E','A','B'):
+        v=d[key]
+        identical &= np.all(~near | (v==v[ix,first][:,None]),axis=1)
+    selected[identical]=first[identical]
+    refined=0;ties=int(identical.sum())
     lf,bf=Fraction(float(lam)),Fraction(float(beta))
-    for i in np.flatnonzero(near.sum(axis=1)>1):
-        opts=np.flatnonzero(near[i]);multi+=1
-        es,az,bs=d['E'][i],d['A'][i],d['B'][i]
-        if all(es[s]==es[opts[0]] and az[s]==az[opts[0]] and bs[s]==bs[opts[0]] for s in opts):
-            selected[i]=opts[0];ties+=1;continue
+    for i in np.flatnonzero(multiple & ~identical):
+        opts=np.flatnonzero(near[i]);es,az,bs=d['E'][i],d['A'][i],d['B'][i]
         vals=[Fraction(float(es[s]))+lf*Fraction(float(az[s]))+bf*Fraction(float(bs[s])) for s in opts]
         best=max(vals);ix=[s for s,v in zip(opts,vals) if v==best]
         selected[i]=min(ix);refined+=1;ties+=len(ix)>1
@@ -86,20 +92,31 @@ def canonical(d,lam,beta):
 def bands(d,lam,beta):
     pc,pb,u,guard=utilities(d,lam,beta)
     target=np.asarray([d['E0'],d['Btarget'],d['C0']]);eff=target-1e-8*np.maximum(1.,abs(target))
-    result=[]
+    gap=u.max(axis=1)[:,None]-u
+    values=[('E',d['E']),('B',d['B']),('C20',d['C']),('climate_payment',pc),('biodiversity_payment',pb),('net_transfer',pc+pb),('gross_disbursements',np.maximum(pc,0)+np.maximum(pb,0)),('component_receipts',np.maximum(-pc,0)+np.maximum(-pb,0))]
+    minima={};maxima={};previous=None;result=[]
     for band in BANDS:
-        mask=u.max(axis=1)[:,None]-u<=band*d['scale'][:,None]+2*guard[:,None]
+        mask=gap<=band*d['scale'][:,None]+2*guard[:,None]
+        changed=None if previous is None else np.flatnonzero(np.any(mask!=previous,axis=1))
         r={'response_band':band,'admitted_actions':int(mask.sum())}
-        for tag,v in [('E',d['E']),('B',d['B']),('C20',d['C']),('climate_payment',pc),('biodiversity_payment',pb),('net_transfer',pc+pb),('gross_disbursements',np.maximum(pc,0)+np.maximum(pb,0)),('component_receipts',np.maximum(-pc,0)+np.maximum(-pb,0))]:
-            r[tag+'_min']=total(np.min(np.where(mask,v,np.inf),axis=1))
-            r[tag+'_max']=total(np.max(np.where(mask,v,-np.inf),axis=1))
+        for tag,v in values:
+            if previous is None:
+                minima[tag]=np.min(np.where(mask,v,np.inf),axis=1)
+                maxima[tag]=np.max(np.where(mask,v,-np.inf),axis=1)
+            elif len(changed):
+                minima[tag][changed]=np.min(np.where(mask[changed],v[changed],np.inf),axis=1)
+                maxima[tag][changed]=np.max(np.where(mask[changed],v[changed],-np.inf),axis=1)
+            r[tag+'_min']=total(minima[tag])
+            r[tag+'_max']=total(maxima[tag])
         lo=np.asarray([r['E_min'],r['B_min'],r['C20_min']])
         r['compliant']=bool(np.all(lo>=eff));r['minimum_normalized_margin']=float(np.min((lo-target)/np.maximum(1.,abs(target))))
         r['B_headroom_fraction_min']=(r['B_min']-d['B0'])/d['head'] if d['head']>0 else None
         r['B_headroom_fraction_max']=(r['B_max']-d['B0'])/d['head'] if d['head']>0 else None
         r['B_slack_min']=r['B_min']-d['Btarget'];r['E_slack_min']=r['E_min']-d['E0'];r['C20_slack_min']=r['C20_min']-d['C0']
         result.append(r)
+        previous=mask
     return result
+
 
 def policy_rows():
     free=[r for r in read_csv(ROOT/'certificates/price_groups.csv') if float(r['ambition'])==.05]
@@ -133,7 +150,9 @@ def summarize(rows, response):
                        'minimum_normalized_margin':min(r['minimum_normalized_margin'] for r in rr)})
     return result,bounds
 
-def finite_menu(data,policies):
+def finite_menu(data,policies,accounts=None,responses=None):
+    accounts=canonical if accounts is None else accounts
+    responses=bands if responses is None else responses
     rates=sorted({r['lambda_climate'] for r in policies if r['architecture']=='free_q2'})
     betas=defaultdict(set)
     for name in ['price_groups.csv','policies.csv','safeguard_frontier_policies.csv']:
@@ -145,9 +164,9 @@ def finite_menu(data,policies):
         attempted=0
         for rid,lam in enumerate(rates):
             for beta in sorted({0.}|betas[country]):
-                attempted+=1;checks=bands(d,lam,beta)
+                attempted+=1;checks=responses(d,lam,beta)
                 if not checks[-1]['compliant']:continue
-                acct,assignment=canonical(d,lam,beta)
+                acct,assignment=accounts(d,lam,beta)
                 rec={'candidate_id':len(candidates),'country':country,'rate_index':rid,'lambda_climate':lam,'beta_B':beta,'positive_B':int(beta>0),**acct}
                 candidates.append(rec);choices[country].append(rec)
         counts.append({'country':country,'attempted':attempted,'feasible':len(choices[country]),'climate_only_options':sum(r['positive_B']==0 for r in choices[country])})
@@ -183,12 +202,21 @@ def run(database,output,secondary=True):
         if float(r['ambition'])==.05:archived[('free_q'+r['maximum_climate_coefficients'],r['country'],float(r['response_band']))]=r
     for r in read_csv(ROOT/'data/fixed_groups/fixed_group_response_checks.csv'):
         archived[('fixed_q2',r['country'],float(r['response_band']))]=r
+    canonical_cache={};band_cache={}
+    def accounts(d,lam,beta):
+        key=id(d),lam,beta
+        if key not in canonical_cache: canonical_cache[key]=canonical(d,lam,beta)
+        return canonical_cache[key]
+    def responses(d,lam,beta):
+        key=id(d),lam,beta
+        if key not in band_cache: band_cache[key]=bands(d,lam,beta)
+        return band_cache[key]
     def evaluate(items):
         for p in items:
-            d=data[p['country']];acct,s=canonical(d,p['lambda_climate'],p['beta_B'])
+            d=data[p['country']];acct,s=accounts(d,p['lambda_climate'],p['beta_B'])
             rows.append({**p,'CEE11':d['CEE11'],'E_floor':d['E0'],'B_floor':d['Btarget'],'C20_floor':d['C0'],'B0':d['B0'],'B_headroom':d['head'],**acct})
             assignments[p['architecture']+'__'+p['country']]=s
-            for check in bands(d,p['lambda_climate'],p['beta_B']):
+            for check in responses(d,p['lambda_climate'],p['beta_B']):
                 response.append({**p,**check})
                 assert check['compliant'],(p,check)
                 key=(p['architecture'],p['country'],check['response_band'])
@@ -199,7 +227,7 @@ def run(database,output,secondary=True):
                     audit.append({'architecture':key[0],'country':key[1],'band':key[2],'maximum_absolute_floor_difference':delta,'passed':True})
     evaluate(policies)
     if secondary:
-        extra,candidates,counts,certs,rates=finite_menu(data,policies)
+        extra,candidates,counts,certs,rates=finite_menu(data,policies,accounts,responses)
         write_csv(output/'secondary_candidates.csv',candidates);write_csv(output/'secondary_menu_counts.csv',counts)
         (output/'secondary_certificates.json').write_text(json.dumps({'rates':rates,'candidates':len(candidates),'certificates':certs},indent=2))
         evaluate(extra);policies+=extra

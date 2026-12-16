@@ -21,6 +21,12 @@ def rational(x):
     return Fraction.from_float(float(x))
 
 
+def dyadic(values):
+    pairs = [float(v).as_integer_ratio() for v in np.asarray(values).ravel()]
+    denominator = max((d for _, d in pairs), default=1)
+    return [n * (denominator // d) for n, d in pairs], denominator
+
+
 def upper_envelope(e, a):
     """Return (left breakpoint, persistent maximizers) for cells right of zero."""
     by_slope = {}
@@ -31,13 +37,18 @@ def upper_envelope(e, a):
             by_slope[av] = (ev, [s])
         elif ev == by_slope[av][0]:
             by_slope[av][1].append(s)
+    ordered = sorted(by_slope.items())
+    coefficients, _ = dyadic([[av, ev] for av, (ev, _) in ordered])
     hull = []
     starts = []
-    for av, (ev, actions) in sorted(by_slope.items()):
-        line = (rational(av), rational(ev), tuple(actions))
+    for k, (_, (_, actions)) in enumerate(ordered):
+        line = (coefficients[2*k], coefficients[2*k+1], tuple(actions))
         while hull:
-            cross = (hull[-1][1] - line[1]) / (line[0] - hull[-1][0])
-            if len(hull) == 1 or cross > starts[-1]:
+            numerator = hull[-1][1] - line[1]
+            denominator = line[0] - hull[-1][0]
+            if (len(hull) == 1 or numerator * starts[-1].denominator
+                    > starts[-1].numerator * denominator):
+                cross = Fraction(numerator, denominator)
                 break
             hull.pop()
             starts.pop()
@@ -69,23 +80,32 @@ def append_interval(intervals, left, right):
 def country_intervals(e, b, c, targets):
     """Exact sums of outcome minima across independent full response sets."""
     a = np.maximum(c - c[:, 0, None], 0)
-    events = defaultdict(lambda: [Fraction(0), Fraction(0), Fraction(0)])
-    total = [Fraction(0), Fraction(0), Fraction(0)]
+    scaled = [dyadic(g) for g in (e, b, c)]
+    width = e.shape[1]
+    outcomes = [[v[i:i+width] for i in range(0, len(v), width)] for v, _ in scaled]
+    events = defaultdict(lambda: [0, 0, 0])
+    total = [0, 0, 0]
     segment_count = 0
     for i in range(len(e)):
         hull = upper_envelope(e[i], a[i])
         segment_count += len(hull)
-        g = (e[i], b[i], c[i])
-        prev = outcome_minima(g, hull[0][1])
+        g = [field[i] for field in outcomes]
+        prev = tuple(min(row[s] for s in hull[0][1]) for row in g)
         for k in range(3):
             total[k] += prev[k]
         for price, actions in hull[1:]:
-            new = outcome_minima(g, actions)
+            new = tuple(min(row[s] for s in actions) for row in g)
             delta = events[price]
             for k in range(3):
                 delta[k] += new[k] - prev[k]
             prev = new
-    thresholds = [[rational(v) for v in t] for t in targets]
+    thresholds = []
+    for t in targets:
+        row = []
+        for value, (_, denominator) in zip(t, scaled):
+            bound = rational(value) * denominator
+            row.append(-((-bound.numerator) // bound.denominator))
+        thresholds.append(row)
     intervals = [[] for _ in targets]
     left = Fraction(0)
     for right, delta in sorted(events.items()):
@@ -135,7 +155,8 @@ def encode_endpoint(x):
 
 
 def exact_source_total(values):
-    return float(sum((rational(v) for v in np.asarray(values).ravel()), Fraction(0)))
+    values, denominator = dyadic(values)
+    return float(Fraction(sum(values), denominator))
 
 
 def check_close(actual, expected, label):

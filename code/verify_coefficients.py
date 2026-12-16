@@ -228,37 +228,44 @@ def main():
         assert hh.ndim == 2 and hh.shape[1] == 5 and np.isfinite(hh).all()
         assert np.array_equal(np.unique(hh[:, 0]), np.arange(len(e)))
         assert np.all(np.diff(hh[:, 0]) >= 0)
-        for lo, hi in zip(starts[:-1], starts[1:]):
-            vv = hh[lo:hi]
-            i = int(vv[0, 0])
-            assert np.array_equal(vv[:, 1], np.arange(len(vv)))
-            assert vv[0, 2] == 0 and np.all(np.diff(vv[:, 2]) > 0)
-            assert np.all(vv[:, 3] == vv[:, 3].astype(int)) and np.all(
-                (vv[:, 3] >= 0) & (vv[:, 3] < 13)
-            )
-            for k, (un, ind, q, s, mask) in enumerate(vv):
-                s = int(s)
-                opts = np.flatnonzero((e[i] == e[i, s]) & (z[i] == z[i, s]))
-                assert int(mask) == sum(1 << int(j) for j in opts)
-                points = [float(q)]
-                if k + 1 < len(vv):
-                    points.append(float(vv[k + 1, 2]))
-                else:
-                    assert np.all(z[i, s] >= z[i])
-                for price in points:
-                    diff = (e[i, s] - e[i]).astype(np.longdouble) + np.longdouble(
-                        price
-                    ) * (z[i, s] - z[i]).astype(np.longdouble)
-                    guard = 1e-9 * max(1, float(np.max(abs(e[i] + price * z[i]))))
-                    assert np.min(diff) >= -guard, (
-                        c,
-                        kind,
-                        i,
-                        price,
-                        float(np.min(diff)),
-                    )
-                    worst_norm = min(worst_norm, float(np.min(diff)) / guard)
-                hrows += 1
+        # Check the same segment, tie and endpoint conditions in bounded batches.
+        unit = hh[:, 0].astype(int)
+        position = hh[:, 1]
+        price = hh[:, 2]
+        action = hh[:, 3].astype(int)
+        assert np.all(hh[:, 0] == unit) and np.all(hh[:, 3] == action)
+        assert np.all((action >= 0) & (action < 13))
+        first = np.zeros(len(hh), dtype=bool)
+        first[starts[:-1]] = True
+        last = np.zeros(len(hh), dtype=bool)
+        last[starts[1:] - 1] = True
+        assert np.all(position == np.arange(len(hh)) - np.repeat(starts[:-1], np.diff(starts)))
+        assert np.all(price[first] == 0) and np.all(price[1:][~first[1:]] > price[:-1][~first[1:]])
+        bits = 1 << np.arange(13, dtype=np.int64)
+        def endpoint_check(indices, prices):
+            nonlocal worst_norm
+            i,s = unit[indices],action[indices]
+            er,zr = e[i],z[i]
+            de = (e[i,s,None] - er).astype(np.longdouble)
+            dz = (z[i,s,None] - zr).astype(np.longdouble)
+            diff = de + prices[:,None].astype(np.longdouble) * dz
+            low = diff.min(axis=1)
+            guard = 1e-9 * np.maximum(1., np.max(abs(er + prices[:,None] * zr), axis=1))
+            assert np.all(low >= -guard), (c,kind,indices[low < -guard])
+            worst_norm = min(worst_norm, float(np.min(low.astype(float)/guard)))
+        for batch_start in range(0,len(hh),8192):
+            idx = np.arange(batch_start,min(batch_start+8192,len(hh)))
+            i,s = unit[idx],action[idx]
+            opts = (e[i] == e[i,s,None]) & (z[i] == z[i,s,None])
+            assert np.all(hh[idx,4] == hh[idx,4].astype(int))
+            assert np.array_equal(hh[idx,4].astype(int), (opts * bits).sum(axis=1))
+            tail = idx[last[idx]]
+            if len(tail):
+                assert np.all(z[unit[tail],action[tail],None] >= z[unit[tail]])
+            endpoint_check(idx,price[idx])
+            finite = idx[~last[idx]]
+            if len(finite): endpoint_check(finite,price[finite+1])
+        hrows += len(hh)
     # Matched resource certificates: source x is a verified implemented integer
     # vector. Upper/lower resource certificates are recomputed without the solver.
     matched = []

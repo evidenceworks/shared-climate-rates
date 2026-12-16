@@ -12,6 +12,7 @@ import argparse,csv,hashlib,json,math,sqlite3,time,sys
 from pathlib import Path
 from fractions import Fraction as Q
 from collections import defaultdict
+from itertools import groupby
 import numpy as np
 RATES=(.18,.27)
 MATRIX_SHA='f82ee0744c2eb30c6b72f5fbc993a42645ebb09264917f9b940198a02c36497d'
@@ -37,22 +38,29 @@ def intervals(ints,scale_p,rate):
  for i in range(len(e)):
   h=[(e[i][j]*lr.denominator+lr.numerator*a[i][j])*br.denominator for j in range(13)]
   v=[b[i][j]*lr.denominator*br.denominator for j in range(13)]
+  pairs=list(zip(h,v));lines=list(dict.fromkeys(pairs))
   band=max(1<<scale_p,max(map(abs,e[i])))*br.numerator*lr.denominator
   for kind,delta in enumerate((0,band)):
-   for s in range(13):
-    lo_n,lo_d=0,1;hi_n=hi_d=None;valid=True
-    for j in range(13):
-     # (v[s]-v[j])*beta >= h[j]-h[s]-delta
-     den=v[s]-v[j];num=h[j]-h[s]-delta
-     if den==0:
-      if num>0:valid=False;break
-     elif den>0:
-      if num*lo_d>lo_n*den:lo_n,lo_d=num,den
-     else:
-      num,den=-num,-den
-      if hi_n is None or num*hi_d<hi_n*den:hi_n,hi_d=num,den
-    if not valid or (hi_n is not None and hi_n*lo_d<lo_n*hi_d):continue
-    lo=Q(lo_n,lo_d);hi=None if hi_n is None else Q(hi_n,hi_d)
+   bounds={} if len(lines)<13 else None
+   for s,line in enumerate(pairs):
+    if bounds is None or line not in bounds:
+     hs,vs=line;lo_n,lo_d=0,1;hi_n=hi_d=None;valid=True
+     for hj,vj in lines:
+      # (vs-vj)*beta >= hj-hs-delta
+      den=vs-vj;num=hj-hs-delta
+      if den==0:
+       if num>0:valid=False;break
+      elif den>0:
+       if num*lo_d>lo_n*den:lo_n,lo_d=num,den
+      else:
+       num,den=-num,-den
+       if hi_n is None or num*hi_d<hi_n*den:hi_n,hi_d=num,den
+      if hi_n is not None and hi_n*lo_d<lo_n*hi_d:valid=False;break
+     interval=(Q(lo_n,lo_d),None if hi_n is None else Q(hi_n,hi_d)) if valid else None
+     if bounds is not None:bounds[line]=interval
+    else:interval=bounds[line]
+    if interval is None:continue
+    lo,hi=interval
     events[lo].append((i,s,kind,1))
     if hi is not None:events[hi].append((i,s,kind,-1))
     else:tail[kind]+=1
@@ -60,16 +68,29 @@ def intervals(ints,scale_p,rate):
  return events,counts,tail
 
 
-def solve_country(country,raw,rate,positive,targets,out):
- t0=time.perf_counter();arrays,ints,p=exact_arrays(raw);ef,bf,cf,af=arrays;e,b,c,a=ints;scale=1<<p
+def ordered_events(events):
+ """Monotone integer bins, with exact ordering inside each bin."""
+ def rank(item):
+  q=item[0]
+  return (q.numerator<<32)//q.denominator
+ ordered=[]
+ for _,group in groupby(sorted(events.items(),key=rank),key=rank):
+  rows=list(group)
+  if len(rows)>1:rows.sort(key=lambda item:item[0])
+  ordered.extend(rows)
+ return ordered
+
+
+def solve_country(country,raw,rate,positive,targets,out,prepared=None):
+ t0=time.perf_counter();arrays,ints,p=exact_arrays(raw) if prepared is None else prepared;ef,bf,cf,af=arrays;e,b,c,a=ints;scale=1<<p
  events,interval_counts,tail=intervals(ints,p,rate)
- points=sorted(events);assert points and points[0]==0
+ ordered=ordered_events(events);points=[q for q,_ in ordered];assert points and points[0]==0
  pointshash=hashlib.sha256('\n'.join(map(str,points)).encode()).hexdigest()
  masks=[[0]*len(raw),[0]*len(raw)]
  totals=[0,0,0,0,0,0,0] # canonical E B C A; robust E B C
  currents=[[0]*7 for _ in raw]
  empty=[2*len(raw)]
- thresholds={k:[Q(floor_effective(float(x)))*scale for x in vs] for k,vs in targets.items()}
+ thresholds={k:[math.ceil(Q(floor_effective(float(x)))*scale) for x in vs] for k,vs in targets.items()}
  best={k:{'maxE':None,'minT':None,'feasible_points':0,'feasible_open_intervals':0} for k in targets}
  lr=Q(rate)
  def apply(changes,sign):
@@ -97,19 +118,30 @@ def solve_country(country,raw,rate,positive,targets,out):
   if not positive and (not point or lo!=0):return
   if empty[0]:raise AssertionError(('empty',country,rate,lo,hi,point))
   E=totals[0]
-  T=Q(totals[3],scale)*lr+Q(totals[1],scale)*lo
-  for key,ts in thresholds.items():
-   if any(Q(v)<t for v,t in zip(totals[4:],ts)):continue
+  feasible=[key for key,ts in thresholds.items() if totals[4]>=ts[0] and totals[5]>=ts[1] and totals[6]>=ts[2]]
+  if not feasible:return
+  tn=totals[3]*lr.numerator*lo.denominator+totals[1]*lo.numerator*lr.denominator
+  td=scale*lr.denominator*lo.denominator
+  new=None
+  for key in feasible:
    rr=best[key];rr['feasible_points' if point else 'feasible_open_intervals']+=1
    currentE=rr['maxE'];currentT=rr['minT']
-   new=dict(beta_lower=lo,beta_upper=hi,point=point,E_numerator=E,denominator=scale,
-            B_numerator=totals[1],C_numerator=totals[2],A_numerator=totals[3],
-            floors_numerators=list(totals[4:]),transfer_infimum=T,
-            transfer_infimum_attained=point or totals[1]==0)
-   if currentE is None or E>currentE['E_numerator'] or (E==currentE['E_numerator'] and T<currentE['transfer_infimum']):rr['maxE']=dict(new)
-   if currentT is None or T<currentT['transfer_infimum'] or (T==currentT['transfer_infimum'] and point and not currentT['point']):rr['minT']=dict(new)
- for idx,lo in enumerate(points):
-  changes=events[lo];apply(changes,1)
+   def compare(record):
+    previous=record['transfer_infimum']
+    return tn*previous.denominator-td*previous.numerator
+   improveE=currentE is None or E>currentE['E_numerator'] or (E==currentE['E_numerator'] and compare(currentE)<0)
+   ct=None if currentT is None else compare(currentT)
+   improveT=ct is None or ct<0 or (ct==0 and point and not currentT['point'])
+   if improveE or improveT:
+    if new is None:
+     new=dict(beta_lower=lo,beta_upper=hi,point=point,E_numerator=E,denominator=scale,
+              B_numerator=totals[1],C_numerator=totals[2],A_numerator=totals[3],
+              floors_numerators=list(totals[4:]),transfer_infimum=Q(tn,td),
+              transfer_infimum_attained=point or totals[1]==0)
+    if improveE:rr['maxE']=dict(new)
+    if improveT:rr['minT']=dict(new)
+ for idx,(lo,changes) in enumerate(ordered):
+  apply(changes,1)
   consider(lo,lo,True)
   apply(changes,-1)
   hi=points[idx+1] if idx+1<len(points) else None
@@ -170,7 +202,7 @@ def evaluate(arrays,ints,p,rate,beta,targets):
              stored_float_assignment_sha256=fh,stored_float_same_allocation=sh==fh,admitted_actions=admitted)
 
 
-def get_witness(s,arrays,ints,p,rate,targetkey,targets,objective):
+def get_witness(s,arrays,ints,p,rate,targetkey,targets,objective,evaluated=None):
  if s is None:return None
  lo,hi=s['beta_lower'],s['beta_upper'];point=s['point']
  if point:tries=[lo]
@@ -183,7 +215,10 @@ def get_witness(s,arrays,ints,p,rate,targetkey,targets,objective):
    tries+=[(lo+upper)/2]
   tries=[Q(float(x)) for x in tries if x>lo and (hi is None or x<hi)]
  for b0 in tries:
-  r=evaluate(arrays,ints,p,rate,b0,targets)
+  if evaluated is None:r=evaluate(arrays,ints,p,rate,b0,targets)
+  else:
+   if b0 not in evaluated:evaluated[b0]=evaluate(arrays,ints,p,rate,b0,targets)
+   r=dict(evaluated[b0])
   if r['exact_pass'][targetkey] and r['guarded_pass'][targetkey] and r['stored_float_same_allocation'] and Q(r['accounts_exact']['E'])*s['denominator']==s['E_numerator']:
    assert all(Q(r['accounts_exact'][key])*s['denominator']==s[key+'_numerator'] for key in ('E','B','C','A'))
    assert all(x['passes'][targetkey] for x in r['guarded_all_bands'])
@@ -213,17 +248,19 @@ def main():
    raw=np.asarray(db.execute('SELECT net_econ_value,biodiversity,net_ghg_co2e FROM value WHERE country=? ORDER BY sdu,scenario_id',(country,)).fetchall(),float).reshape(-1,13,3)
    br=base[country];primary=[float(br['E0']),float(br['B0'])+.05*(float(br['Bmax'])-float(br['B0'])),float(br['C0'])]
    targets=dict(primary=primary,strict=[float(br['E0']),float(r['Bmin']),float(r['Cmin'])])
+   prepared=exact_arrays(raw)
    for rate in RATES:
     cache=args.output/f'{country}_{rate:.2f}.json'
     if args.reuse_cache and cache.exists():
      results.append(json.loads(cache.read_text()));continue
-    summary,arrays,ints,p=solve_country(country,raw,rate,float(r['beta'])>0,targets,args.output)
+    summary,arrays,ints,p=solve_country(country,raw,rate,float(r['beta'])>0,targets,args.output,prepared)
     summary['anchor_rate']=float(r['rate']);summary['anchor_beta']=float(r['beta'])
+    evaluated={}
     for key,v in summary['results'].items():
      for objective in ('maxE','minT'):
       s=v[objective]
       if s is not None:
-       s['witness']=get_witness(s,arrays,ints,p,rate,key,targets,objective)
+       s['witness']=get_witness(s,arrays,ints,p,rate,key,targets,objective,evaluated)
     cache.write_text(json.dumps(jsonable(summary),indent=2)+'\n')
     results.append(jsonable(summary))
     print(json.dumps({k:summary[k] for k in ('country','rate','units','unique_endpoints','seconds')})+' '+json.dumps({k:{o:None if v[o] is None else (float(Q(v[o]['E_numerator'],v[o]['denominator'])) if o=='maxE' else float(v[o]['transfer_infimum'])) for o in ('maxE','minT')} for k,v in summary['results'].items()}),flush=True)

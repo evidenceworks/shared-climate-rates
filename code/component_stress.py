@@ -52,19 +52,27 @@ def run(database,policies,output):
                 climate_gain=np.maximum(cn-cn[:,[0]],0)
                 scale=np.maximum(1,np.max(np.abs(en),axis=1))
                 target_modes=['original'] if name=='baseline' else ['original','recalculated']
+                response_cache={}
+                target_cache={mode: (np.array([e0,btarget,c0]) if mode=='original' else np.array([en[:,0].sum(dtype=np.longdouble),btarget,cn[:,0].sum(dtype=np.longdouble)])) for mode in target_modes}
                 for policy in pp:
                     lam=np.longdouble(policy['lambda_climate']);beta=np.longdouble(policy['beta_B'])
-                    pc=lam*climate_gain;pb=beta*b;payoff=en+pc+pb
-                    gap=payoff.max(axis=1)[:,None]-payoff
-                    guard=128*np.finfo(np.longdouble).eps*np.maximum(1,np.max(np.abs(en)+np.abs(pc)+np.abs(pb),axis=1))
-                    for band in [0.,1e-6,1e-4]:
-                        allowed=gap<=np.longdouble(str(band))*scale[:,None]+guard[:,None]
-                        minima=np.array([np.where(allowed,g,np.inf).min(axis=1).sum(dtype=np.longdouble) for g in [en,b,cn]])
+                    key=(lam,beta)
+                    if key not in response_cache:
+                        pc=lam*climate_gain;pb=beta*b;payoff=en+pc+pb
+                        gap=payoff.max(axis=1)[:,None]-payoff
+                        guard=128*np.finfo(np.longdouble).eps*np.maximum(1,np.max(np.abs(en)+np.abs(pc)+np.abs(pb),axis=1))
+                        evaluated=[]
+                        for band in [0.,1e-6,1e-4]:
+                            allowed=gap<=np.longdouble(str(band))*scale[:,None]+guard[:,None]
+                            minima=np.array([np.where(allowed,g,np.inf).min(axis=1).sum(dtype=np.longdouble) for g in [en,b,cn]])
+                            evaluated.append((band,minima,int(allowed.sum())))
+                        response_cache[key]=evaluated
+                    for band,minima,allowed_count in response_cache[key]:
                         for mode in target_modes:
-                            targets=np.array([e0,btarget,c0]) if mode=='original' else np.array([en[:,0].sum(dtype=np.longdouble),btarget,cn[:,0].sum(dtype=np.longdouble)])
+                            targets=target_cache[mode]
                             effective=targets-np.longdouble('1e-8')*np.maximum(1,np.abs(targets))
                             margins=(minima-targets)/np.maximum(1,np.abs(targets));fails=minima<effective
-                            results.append({'scenario':name,'floor_mode':mode,'architecture':policy['architecture'],'country':country,'q':int(policy['q']),'lambda_climate':float(lam),'beta_B':float(beta),'response_band':band,'E_floor':float(targets[0]),'B_floor':float(targets[1]),'C_floor':float(targets[2]),'E_min':float(minima[0]),'B_min':float(minima[1]),'C_min':float(minima[2]),'E_margin_fraction':float(margins[0]),'B_margin_fraction':float(margins[1]),'C_margin_fraction':float(margins[2]),'E_failed':bool(fails[0]),'B_failed':bool(fails[1]),'C_failed':bool(fails[2]),'all_guarantees_pass':not bool(fails.any()),'allowed_actions':int(allowed.sum())})
+                            results.append({'scenario':name,'floor_mode':mode,'architecture':policy['architecture'],'country':country,'q':int(policy['q']),'lambda_climate':float(lam),'beta_B':float(beta),'response_band':band,'E_floor':float(targets[0]),'B_floor':float(targets[1]),'C_floor':float(targets[2]),'E_min':float(minima[0]),'B_min':float(minima[1]),'C_min':float(minima[2]),'E_margin_fraction':float(margins[0]),'B_margin_fraction':float(margins[1]),'C_margin_fraction':float(margins[2]),'E_failed':bool(fails[0]),'B_failed':bool(fails[1]),'C_failed':bool(fails[2]),'all_guarantees_pass':not bool(fails.any()),'allowed_actions':allowed_count})
     grouped=defaultdict(list)
     for r in results:grouped[(r['scenario'],r['floor_mode'],r['architecture'],r['response_band'])].append(r)
     summary=[]

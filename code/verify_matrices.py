@@ -52,8 +52,8 @@ def main():
             os.environ,
             CBC_MATRIX_DATABASE=str(db),
             CBC_VERIFY_OUTPUT=str(a.output.resolve()),
-            OMP_NUM_THREADS="2",
-            OPENBLAS_NUM_THREADS="2",
+            OMP_NUM_THREADS="1",
+            OPENBLAS_NUM_THREADS="1",
         )
         subprocess.run(
             [sys.executable, "-X", "utf8", "-B", str(ROOT / "code/verify_coefficients.py")],

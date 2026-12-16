@@ -12,6 +12,10 @@ S=2**192; D=2**80
 def integer(x,n=S):
     a,b=float(x).as_integer_ratio(); assert n%b==0
     return a*(n//b)
+BAND=integer(1.e-4,D)
+def rational_order(x):
+    # Integer buckets accelerate sorting; Fraction breaks ties exactly.
+    return (x.numerator<<40)//x.denominator,x
 def events(unit,rate):
     # Upper envelope for all beta, retaining only vertices needed to evaluate the maximum.
     E,B,C,A=unit
@@ -25,20 +29,26 @@ def events(unit,rate):
             hs.pop()
         hs.append(i)
     # Against the envelope, solve for exact-best and within-band membership separately.
-    for i in range(13):
-        for layer,delta in enumerate([0,integer(1.e-4,D)*max(S,*map(abs,E))]):
+    groups=defaultdict(list)
+    for i in range(13):groups[U[i],B[i]].append(i)
+    allowance=BAND*max(S,*map(abs,E))
+    for (intercept,slope0),actions in groups.items():
+        for layer,delta in enumerate((0,allowance)):
             lo=0;ld=1;hi=0;hd=0
             for k in hs:
-                v=U[k]-U[i]-delta; slope=(B[i]-B[k])*D
+                v=U[k]-intercept-delta; slope=(slope0-B[k])*D
                 if slope>0:
                     if v*ld>lo*slope: lo,ld=v,slope
                 elif slope<0:
                     if not hd or -v*hd<hi*(-slope): hi,hd=-v,-slope
                 elif v>0: break
+                if hd and lo*hd>hi*ld:break
             else:
                 if not hd or lo*hd<=hi*ld:
-                    yield F(lo,ld),layer,i,True
-                    if hd: yield F(hi,hd),layer,i,False
+                    lower=F(lo,ld);upper=F(hi,hd) if hd else None
+                    for i in actions:
+                        yield lower,layer,i,True
+                        if upper is not None:yield upper,layer,i,False
 def guarded(arr,l,beta):
     E,B,C,A=arr
     u=E+l*A+beta*B
@@ -50,7 +60,7 @@ def direct(units,l,b):
     total=[0]*5
     for E,B,C,A in units:
         u=[e*D+L*a+P*t for e,a,t in zip(E,A,B)]
-        m=max(u); low=m-integer(1.e-4,D)*max(S,*map(abs,E))
+        m=max(u); low=m-BAND*max(S,*map(abs,E))
         eligible=[i for i,v in enumerate(u) if v>=low]
         v=[E[u.index(m)],min(E[i] for i in eligible),min(B[i] for i in eligible),min(C[i] for i in eligible),max(E[i] for i in eligible)]
         total=[x+y for x,y in zip(total,v)]
@@ -83,7 +93,7 @@ def solve(arg):
             ev=defaultdict(lambda:defaultdict(list))
             for j,unit in enumerate(units):
                 for x,layer,i,on in events(unit,integer(l,D)): ev[x][j].append((layer,i,on))
-            keys=sorted(ev); assert keys[0]==0
+            keys=sorted(ev,key=rational_order); assert keys[0]==0
             states=[[set(),set()] for u in units]; totals=[0]*4; previous=[[0]*4 for u in units]
             for ix,x in enumerate(keys):
                 for add in (True,False):
@@ -102,14 +112,17 @@ def solve(arg):
                             previous[j]=new
                     if x or not add:consider(x,keys[ix+1] if ix+1<len(keys) else x+2,add,totals)
             del ev
+        witnesses={}
         for k,mode in enumerate(modes):
             for h,m in enumerate(objectives):
                 out={'country':cc,'rate':l,'regional':l0,'target':mode,'objective':m,'n_cells':count[k]}
                 if count[k]:
                     v,x,rx,point=best[k,h]
                     bc=float(x if point else (x+rx)/2)
-                    vals=direct(units,l,bc); assert v==vals[h] and all(w>=t for w,t in zip(vals[1:4],targets[k])),(cc,l,mode,m)
-                    ok=all(integer(a)>=t for a,t in zip(guarded(arr,l,bc),targets[k]))
+                    if bc not in witnesses:witnesses[bc]=direct(units,l,bc),guarded(arr,l,bc)
+                    vals,lows=witnesses[bc]
+                    assert v==vals[h] and all(w>=t for w,t in zip(vals[1:4],targets[k])),(cc,l,mode,m)
+                    ok=all(integer(a)>=t for a,t in zip(lows,targets[k]))
                     assert ok
                     out.update(beta=bc,guarded=int(ok),value=v/S,exact=str(F(v,S)),E=vals[0]/S,Emin=vals[1]/S,Emax=vals[4]/S,B_min=vals[2]/S,C_min=vals[3]/S,
                         B_strict_slack=(vals[2]-targets[3][1])/S,C_strict_slack=(vals[3]-targets[3][2])/S)

@@ -40,29 +40,81 @@ def targets(base, alpha=0.05, floor_ratio=1.0):
     return raw, [v - Fraction(1, 100000000) * max(Fraction(1), abs(v)) for v in raw]
 
 
-def exact_cells(e, b, c, envelope, fixed_climate=None):
+def scaled_blocks(arrays):
+    scale = max(float(v).as_integer_ratio()[1] for a in arrays for v in a.flat)
+    blocks = []
+    for array in arrays:
+        rows = []
+        for row in array:
+            values = []
+            for value in row:
+                numerator, denominator = float(value).as_integer_ratio()
+                assert scale % denominator == 0
+                values.append(numerator * (scale // denominator))
+            rows.append(values)
+        blocks.append(rows)
+    return scale, blocks
+
+
+def rational_order(value):
+    return (value.numerator << 40) // value.denominator, value
+
+
+def integer_envelope(intercepts, slopes):
+    lines = {}
+    for action, (intercept, slope) in enumerate(zip(intercepts, slopes)):
+        if slope not in lines or intercept > lines[slope][0]:
+            lines[slope] = intercept, [action]
+        elif intercept == lines[slope][0]:
+            lines[slope][1].append(action)
+    stack, starts = [], []
+    for slope, (intercept, actions) in sorted(lines.items()):
+        while stack:
+            numerator = stack[-1][1] - intercept
+            denominator = slope - stack[-1][0]
+            if len(stack) == 1 or numerator * starts[-1][1] > starts[-1][0] * denominator:
+                break
+            stack.pop()
+            starts.pop()
+        starts.append(None if not stack else (numerator, denominator))
+        stack.append((slope, intercept, actions))
+    first = 0
+    for k in range(1, len(stack)):
+        if starts[k][0] <= 0:
+            first = k
+        else:
+            break
+    return [(Fraction(0), stack[first][2])] + [
+        (Fraction(*starts[k]), stack[k][2]) for k in range(first + 1, len(stack))
+    ]
+
+
+def exact_cells(e, b, c, fixed_climate=None):
     """All open cells of the remaining coefficient, with persistent ties."""
     a = np.maximum(c - c[:, [0]], 0.0)
-    events = defaultdict(lambda: [Fraction(0)] * 3)
-    total = [Fraction(0)] * 3
+    scale, (es, bs, cs, ac) = scaled_blocks((e, b, c, a))
+    rate = None if fixed_climate is None else F(fixed_climate)
+    events = defaultdict(lambda: [0] * 3)
+    total = [0] * 3
     for i in range(len(e)):
-        if fixed_climate is None:
-            intercepts = [F(v) for v in e[i]]
-            slopes = [F(v) for v in a[i]]
+        if rate is None:
+            intercepts = es[i]
+            slopes = ac[i]
         else:
-            intercepts = [F(e[i, s]) + F(fixed_climate) * F(a[i, s]) for s in range(13)]
-            slopes = [F(v) for v in b[i]]
-        pieces = envelope(intercepts, slopes)
-        previous = [min(F(g[i, s]) for s in pieces[0][1]) for g in (e, b, c)]
+            n, d = rate.numerator, rate.denominator
+            intercepts = [ev * d + av * n for ev, av in zip(es[i], ac[i])]
+            slopes = [v * d for v in bs[i]]
+        pieces = integer_envelope(intercepts, slopes)
+        previous = [min(g[i][s] for s in pieces[0][1]) for g in (es, bs, cs)]
         total = [x + y for x, y in zip(total, previous)]
         for coefficient, actions in pieces[1:]:
-            current = [min(F(g[i, s]) for s in actions) for g in (e, b, c)]
+            current = [min(g[i][s] for s in actions) for g in (es, bs, cs)]
             events[coefficient] = [x + y - z for x, y, z in zip(events[coefficient], current, previous)]
             previous = current
     left = Fraction(0)
     cells = []
-    for right in sorted(events) + [None]:
-        cells.append((left, right, total.copy()))
+    for right in sorted(events, key=rational_order) + [None]:
+        cells.append((left, right, [Fraction(v, scale) for v in total]))
         if right is not None:
             total = [x + y for x, y in zip(total, events[right])]
             left = right
@@ -95,15 +147,13 @@ def regional_upper(e, b, c, cutoff, effective):
     """
     a = np.maximum(c - c[:, [0]], 0.0)
     retained = np.ones(e.shape, dtype=bool)
-    er = [[F(v) for v in row] for row in e]
-    br = [[F(v) for v in row] for row in b]
-    cr = [[F(v) for v in row] for row in c]
-    ar = [[F(v) for v in row] for row in a]
+    scale, (er, br, cr, ar) = scaled_blocks((e, b, c, a))
     for i in range(len(e)):
+        utility = [ev * cutoff.denominator + av * cutoff.numerator for ev, av in zip(er[i], ar[i])]
         for s in range(13):
             for t in range(13):
                 if ar[i][t] >= ar[i][s] and br[i][t] >= br[i][s]:
-                    if er[i][t] - er[i][s] + cutoff * (ar[i][t] - ar[i][s]) > 0:
+                    if utility[t] > utility[s]:
                         retained[i, s] = False
                         break
     assert retained.any(1).all()
@@ -117,8 +167,12 @@ def regional_upper(e, b, c, cutoff, effective):
                   A_eq=eq, b_eq=np.ones(len(e)), bounds=(0, None), method='highs')
     assert sol.success, sol.message
     weights = [F(max(0.0, -float(v) * escale / scale)) for v, scale in zip(sol.ineqlin.marginals, scales)]
-    upper = sum((max(er[i][s] + weights[0] * br[i][s] + weights[1] * cr[i][s]
-                     for s in np.flatnonzero(retained[i])) for i in range(len(e))), Fraction(0))
+    denominator = max(v.denominator for v in weights)
+    nb, nc = [v.numerator * (denominator // v.denominator) for v in weights]
+    assert all(denominator % v.denominator == 0 for v in weights)
+    numerator = sum(max(er[i][s] * denominator + nb * br[i][s] + nc * cr[i][s]
+                        for s in np.flatnonzero(retained[i])) for i in range(len(e)))
+    upper = Fraction(numerator, scale * denominator)
     upper -= weights[0] * effective[1] + weights[1] * effective[2]
     return {'climate_cutoff': float(cutoff), 'cutoff_exact': str(cutoff),
             'retained_actions': int(retained.sum()), 'upper_E': float(upper),
@@ -134,9 +188,6 @@ def main(args):
         raise ValueError('Use a separate output directory.')
     out.mkdir(parents=True, exist_ok=True)
     assert hashlib.sha256(db.read_bytes()).hexdigest() == SHA
-    spec = importlib.util.spec_from_file_location('fixed_coefficient', repo / 'code/belgium_economic_diagnostic.py')
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
     bases = {r['country']: r for r in csv.DictReader((repo / 'certificates/Frozen_Baselines.csv').open())}
     mats = {}
     with sqlite3.connect(db.as_uri() + '?mode=ro', uri=True) as conn:
@@ -145,7 +196,7 @@ def main(args):
             mats[country] = tuple(v[:, :, k] for k in range(3))
     e, b, c = mats['Belgium']
     raw, eff = targets(bases['Belgium'])
-    cells = exact_cells(e, b, c, module.envelope)
+    cells = exact_cells(e, b, c)
     eligible = [cell for cell in cells if cell[2][1] >= eff[1] and cell[2][2] >= eff[2]]
     assert eligible
     best = max(eligible, key=lambda cell: cell[2][0])
@@ -172,7 +223,7 @@ def main(args):
         tests = band_checks(e, b, c, lam, 0.0, raw, eff)
         beta = 0.0
         if not all(x['compliant'] for x in tests):
-            cells = exact_cells(e, b, c, module.envelope, fixed_climate=lam)
+            cells = exact_cells(e, b, c, fixed_climate=lam)
             candidates = [cell for cell in cells if all(v >= t for v, t in zip(cell[2], eff))]
             candidates.sort(key=lambda cell: cell[2][0], reverse=True)
             found = False

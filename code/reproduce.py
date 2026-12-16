@@ -37,8 +37,8 @@ def validate(root):
     from pathlib import PurePosixPath
 
     folders = {"code", "tests", "inputs", "certificates", "data", "results", "figures"}
-    manifest = root / "SCIENTIFIC_SHA256SUMS.txt"
-    if manifest.is_symlink() or not manifest.is_file():
+    manifest = root / "docs/checksums.sha256"
+    if manifest.parent.is_symlink() or manifest.is_symlink() or not manifest.is_file():
         raise ValueError("Missing scientific manifest")
     expected = {}
     for line in manifest.read_text(encoding="utf-8").splitlines():
@@ -93,7 +93,98 @@ def core_platform():
                 raise RuntimeError("Install the pinned dependencies before running Core: "+line)
 
 
-def main(output, full=False, database=None, quick=True):
+def run_full(root, database, output, run, workers):
+    """Run independent calculation branches as their inputs become available."""
+    from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+
+    tasks = {}
+    def add(name, dependencies, commands, finish=None):
+        def action():
+            for command in commands:
+                run(*command)
+            if finish is not None:
+                finish()
+        tasks[name] = (set(dependencies), action)
+
+    data = output / "data"
+    matrix = output / "matrix_replay"
+    continuous = data / "continuous"
+    controlled = data / "controlled"
+    resistance = data / "resistance"
+    reach = data / "reach"
+    add("matrix", (), [
+        ("code/verify_matrices.py", "--output", matrix, "--database", database),
+    ])
+    add("continuous", (), [
+        ("code/continuous_beta.py", "--database", database, "--repository", root, "--output", continuous),
+        ("code/verify_continuous.py", "--database", database, "--repository", root,
+         "--production", continuous, "--output", output / "checks/continuous_independent.json"),
+    ])
+    add("frontiers", (), [("code/certify_frontiers.py", data / "frontiers")])
+    add("guarantees", ("frontiers",), [
+        ("code/guarantees.py", root, data / "guarantees", 1),
+        ("code/verify_guarantees.py", database, root, data / "guarantees"),
+    ])
+    add("safeguard", ("matrix",), [
+        ("code/safeguard_sensitivity.py", "--repository", root, "--output", output / "safeguard",
+         "--intervals", matrix / "exact_climate_only_intervals.json", "--database", database),
+        ("code/verify_safeguard.py", "--repository", root, "--results", output / "safeguard",
+         "--output", output / "safeguard/independent_verification.json", "--database", database),
+    ])
+    add("sensitivity", ("matrix",), [
+        ("code/independent_sensitivity.py", "--repository", root, "--database", database,
+         "--output", output / "sensitivity/results", "--baseline-intervals", matrix / "exact_climate_only_intervals.json"),
+        ("code/constructive_search.py", "--repository", root, "--database", database,
+         "--previous", output / "sensitivity/results", "--output", output / "sensitivity/search_results"),
+    ], lambda: shutil.move(output / "sensitivity", data / "sensitivity_v7"))
+    add("accounts", (), [
+        ("code/architecture_accounts.py", "--database", database, "--output", output / "architecture"),
+        ("code/verify_architecture_accounts.py", "--database", database, "--results", output / "architecture",
+         "--output", output / "architecture/independent_verification.json"),
+    ], lambda: shutil.copytree(output / "architecture", data / "architecture", dirs_exist_ok=True))
+    add("components", ("accounts",), [
+        ("code/component_stress.py", "--database", database, "--policies", data / "architecture/policies.csv",
+         "--output", output / "component_stress"),
+    ], lambda: shutil.copytree(output / "component_stress", data / "component_stress", dirs_exist_ok=True))
+    add("controlled", (), [
+        ("code/controlled_comparison.py", "--database", database, "--output", controlled),
+        ("code/verify_controlled.py", "--database", database, "--results", controlled,
+         "--output", controlled / "controlled_verification.json"),
+        ("code/inverse_payments.py", "--database", database, "--output", controlled),
+        ("code/verify_inverse.py", "--database", database, "--results", controlled,
+         "--output", controlled / "inverse_verification.json"),
+    ])
+    add("resistance", ("accounts",), [
+        ("code/resistance.py", "--database", database, "--out", resistance, "--add-interval"),
+        ("code/verify_resistance.py", "--database", database, "--data", resistance, "--out", resistance),
+        ("code/reach_resistance.py", "--database", database, "--data", resistance, "--out", reach),
+    ])
+    add("costs", ("matrix", "sensitivity"), [
+        ("code/weighted_costs.py", "--database", database, "--output", data / "weighted_costs"),
+    ])
+    add("menus", ("matrix", "accounts", "components", "controlled", "resistance"), [
+        ("code/verify_menus.py", root, data),
+    ])
+    add("support", ("resistance",), [("code/identify_support.py", root, reach)])
+    add("scenario_order", ("matrix",), [("code/scenario_order.py", root)])
+
+    completed = set()
+    running = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while tasks or running:
+            for name, (dependencies, action) in list(tasks.items()):
+                if len(running) < workers and dependencies <= completed:
+                    running[pool.submit(action)] = name
+                    del tasks[name]
+            if not running:
+                raise RuntimeError("Unresolved calculation dependencies")
+            finished, _ = wait(running, return_when=FIRST_COMPLETED)
+            for future in finished:
+                future.result()
+                completed.add(running.pop(future))
+
+
+def main(output, full=False, database=None, quick=True, workers=None):
     start = time.perf_counter()
     validate(ROOT)
     import os
@@ -101,6 +192,10 @@ def main(output, full=False, database=None, quick=True):
         os.environ[name]="1"
     if full:
         core_platform()
+    available = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1)
+    workers = min(2, available) if workers is None else workers
+    if workers not in (1, 2, 3, 4):
+        raise ValueError("Select one to four parallel workers.")
     parent = Path(output).resolve()
     protected = {"code", "tests", "inputs", "certificates", "data", "results", "docs", "figures", "notebooks", "LICENSES"}
     if parent == ROOT or any(parent == ROOT / name or parent.is_relative_to(ROOT / name) for name in protected):
@@ -129,7 +224,23 @@ def main(output, full=False, database=None, quick=True):
             shutil.copyfileobj(source, target)
         compressed.unlink()
 
+    stage_seconds = {}
+    stage_intervals = {}
+    milestones = {
+        "verify_matrices": "Source coefficients and certificates checked.",
+        "certify_frontiers": "Policy frontiers checked.",
+        "continuous_beta": "Continuous policy comparison calculated.",
+        "verify_continuous": "Continuous comparison verified.",
+        "verify_guarantees": "Economic comparisons verified.",
+        "verify_architecture_accounts": "National accounts verified.",
+        "component_stress": "Component sensitivity calculated.",
+        "constructive_search": "Target sensitivity calculated.",
+        "verify_inverse": "Fixed-allocation payments verified.",
+        "verify_resistance": "Policy resistance verified.",
+    }
+
     def run(script, *args):
+        stage_start = time.perf_counter()
         log = Path(script).stem in {"identify_support","verify_menus","scenario_order","verify_guarantees","certify_frontiers"}
         result = subprocess.run(
             [sys.executable, "-X", "utf8", "-B", str(ROOT / script), *map(str, args)],
@@ -141,6 +252,12 @@ def main(output, full=False, database=None, quick=True):
             (folder/(Path(script).stem+".txt")).write_bytes(result.stdout)
             print(result.stdout.decode("utf-8"),flush=True)
         result.check_returncode()
+        name = Path(script).stem
+        stage_end = time.perf_counter()
+        stage_seconds[name] = stage_end - stage_start
+        stage_intervals[name] = [stage_start - start, stage_end - start]
+        if name in milestones:
+            print("Progress: " + milestones[name], flush=True)
 
     if database is not None:
         with database.open("rb") as f:
@@ -150,75 +267,17 @@ def main(output, full=False, database=None, quick=True):
         run("code/check.py", "--output", output / "checks")
     run("code/consolidate.py", "--output", output)
     if full:
-        from concurrent.futures import ThreadPoolExecutor
-        def comparison():
-            continuous = output / "data/continuous"
-            run("code/continuous_beta.py", "--database", database,
-                "--repository", ROOT, "--output", continuous)
-            run("code/verify_continuous.py", "--database", database,
-                "--repository", ROOT, "--production", continuous,
-                "--output", output / "checks/continuous_independent.json")
-        def extensions():
-            dest=output/"data/guarantees"
-            frontier_job.result()
-            run("code/guarantees.py", ROOT, dest, 1)
-            run("code/verify_guarantees.py", database, ROOT, dest)
-            run("code/scenario_order.py", ROOT)
-        pool=ThreadPoolExecutor(max_workers=3)
-        frontier_job=pool.submit(run,"code/certify_frontiers.py", output/"data/frontiers")
-        economic=pool.submit(comparison)
-        extra_checks=pool.submit(extensions)
-        args = ["--output", output / "matrix_replay"]
-        if database is not None:
-            args += ["--database", database]
-        run("code/verify_matrices.py", *args)
-        extra = ["--repository", ROOT, "--output", output / "safeguard",
-                 "--intervals", output / "matrix_replay/exact_climate_only_intervals.json"]
-        if database is not None:
-            extra += ["--database", database]
-        run("code/safeguard_sensitivity.py", *extra)
-        check = ["--repository", ROOT, "--results", output / "safeguard",
-                 "--output", output / "safeguard/independent_verification.json"]
-        if database is not None:
-            check += ["--database", database]
-        run("code/verify_safeguard.py", *check)
+        run_full(ROOT, database, output, run, workers)
     else:
         run("tests/test_safeguard.py", "--output", output / "safeguard_quick.json")
-    if full:
-        run("code/architecture_accounts.py", "--database", database,
-            "--output", output / "architecture")
-        run("code/verify_architecture_accounts.py", "--database", database,
-            "--results", output / "architecture",
-            "--output", output / "architecture/independent_verification.json")
-        shutil.copytree(output / "architecture", output / "data/architecture", dirs_exist_ok=True)
-    else:
-        shutil.copytree(ROOT / "data/architecture", output / "data/architecture", dirs_exist_ok=True)
-    if full:
-        run("code/component_stress.py", "--database", database,
-            "--policies", output / "data/architecture/policies.csv",
-            "--output", output / "component_stress")
-        shutil.copytree(output / "component_stress", output / "data/component_stress", dirs_exist_ok=True)
-    else:
-        shutil.copytree(ROOT / "data/component_stress", output / "data/component_stress", dirs_exist_ok=True)
+        for name in ("architecture", "component_stress", "sensitivity_v7", "frontiers", "guarantees",
+                     "controlled", "resistance", "reach", "weighted_costs", "continuous"):
+            shutil.copytree(ROOT / "data" / name, output / "data" / name, dirs_exist_ok=True)
     run("code/check_component_tables.py", "--results", output / "data/component_stress",
         "--output", output / "checks/component_quick.json")
-    if full:
-        run("code/independent_sensitivity.py", "--repository", ROOT,
-            "--database", database, "--output", output / "sensitivity/results",
-            "--baseline-intervals", output / "matrix_replay/exact_climate_only_intervals.json")
-        run("code/constructive_search.py", "--repository", ROOT,
-            "--database", database, "--previous", output / "sensitivity/results",
-            "--output", output / "sensitivity/search_results")
-        shutil.move(output / "sensitivity", output / "data/sensitivity_v7")
-    else:
-        shutil.copytree(ROOT / "data/sensitivity_v7", output / "data/sensitivity_v7", dirs_exist_ok=True)
-        for name in ("frontiers","guarantees"):
-            shutil.copytree(ROOT/"data"/name,output/"data"/name)
-    if full:
-        frontier_job.result()
     if not full:
-        run("tests/test_results.py",output/"data")
-    run("code/finalize_results.py", output/"data")
+        run("tests/test_results.py", output / "data")
+    run("code/finalize_results.py", output / "data")
     run("code/check_sensitivity_tables.py", "--results", output / "data/sensitivity_v7",
         "--output", output / "checks/sensitivity_quick.json")
     run("code/check_architecture_tables.py", "--results", output / "data/architecture",
@@ -229,32 +288,9 @@ def main(output, full=False, database=None, quick=True):
     if full:
         check_frontier += ["--database", database]
     run("code/check_primary_frontier.py", *check_frontier)
-    controlled = output / "data/controlled"
-    resistance = output / "data/resistance"
-    reach = output / "data/reach"
-    weighted = output / "data/weighted_costs"
     continuous = output / "data/continuous"
     if full:
-        run("code/controlled_comparison.py", "--database", database, "--output", controlled)
-        run("code/verify_controlled.py", "--database", database, "--results", controlled,
-            "--output", controlled / "controlled_verification.json")
-        run("code/inverse_payments.py", "--database", database, "--output", controlled)
-        run("code/verify_inverse.py", "--database", database, "--results", controlled,
-            "--output", controlled / "inverse_verification.json")
-        run("code/resistance.py", "--database", database, "--out", resistance, "--add-interval")
-        run("code/verify_resistance.py", "--database", database, "--data", resistance, "--out", resistance)
-        run("code/reach_resistance.py", "--database", database, "--data", resistance, "--out", reach)
-        run("code/weighted_costs.py", "--database", database, "--output", weighted)
-        economic.result()
-        extra_checks.result()
-        pool.shutdown()
-        run("code/identify_support.py", ROOT, reach)
-        run("code/verify_menus.py", ROOT, output / "data")
-    else:
-        for folder in (controlled, resistance, reach, weighted, continuous):
-            shutil.copytree(ROOT / "data" / folder.name, folder, dirs_exist_ok=True)
-    if full:
-        run("tests/test_results.py",output/"data")
+        run("tests/test_results.py", output / "data")
     run("code/check_comparison_records.py", "--data", output / "data",
         "--output", output / "checks/comparison_records.json")
     run("code/check_weighted_costs.py", "--data", output / "data",
@@ -271,6 +307,10 @@ def main(output, full=False, database=None, quick=True):
     report = {
         "source_coefficient_replay": full,
         "figure_generation": False,
+        "stage_seconds": dict(sorted(stage_seconds.items())),
+        "stage_intervals": dict(sorted(stage_intervals.items())),
+        "parallel_workers": workers if full else 1,
+        "available_cpus": available,
         "analysis_seconds_before_archiving": time.perf_counter() - start,
         "run_id": run_id,
         "scope": (
@@ -319,7 +359,8 @@ if __name__ == "__main__":
         action="store_true",
         help="Use after code/check.py has completed",
     )
+    parser.add_argument("--workers", type=int, choices=(1, 2, 3, 4), help="Concurrent Core calculation branches (default: up to two)")
     args = parser.parse_args()
     main(
-        args.output, args.full, args.database, not args.skip_quick
+        args.output, args.full, args.database, not args.skip_quick, args.workers
     )

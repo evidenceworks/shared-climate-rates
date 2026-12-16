@@ -19,6 +19,8 @@ def raw(cc):
     return data[:,0,0].astype(int).tolist(),[e,b,c,(c-c[:,:1]).clip(min=0)]
 def convert(x,scale):
     a,d=float(x).as_integer_ratio(); assert scale%d==0; return a*(scale//d)
+def rational_order(x):
+    return (x.numerator<<40)//x.denominator,x
 def anchor(cc):
     ids,arr=raw(cc)
     e,b,c,a=arr
@@ -44,26 +46,37 @@ def anchor(cc):
     rawtg={'primary':base,'strict':strict,'B_only':[base[0],strict[1],base[2]],'C_only':[base[0],base[1],strict[2]]}
     effective={k:tuple(math.ceil(F(v-1e-8*max(1.,abs(v)))*s) for v in tt) for k,tt in rawtg.items()}
     return ids,blocks,chosen,ref,s,effective,rawtg
-def local(ev,bv,cv,av,rate,scale,act):
+def local(ev,bv,cv,av,rate,scale,act,zero_only=False):
     # For each unordered pair, compute both exact and approximate candidate cutoffs.
     n,d=rate.as_integer_ratio(); rn,rd=(1e-4).as_integer_ratio()
     h=[(v*d+w*n)*rd for v,w in zip(ev,av)]
     b=[v*d*rd for v in bv]
     tol=rn*d*max(scale,*map(abs,ev))
     support=None
-    # For each action, initial upper/lower bounds for widths 0 and tol.
-    lo=[(0,1)]*26; hi=[None]*26
-    for j in range(13):
+    def profile(num,den):
+        u=[p*den+q*num for p,q in zip(h,b)]
+        um=max(u); a=u.index(um); cut=um-tol*den
+        opts=[j for j in range(13) if u[j]>=cut]
+        return (ev[a],bv[a],cv[a],av[a],min(ev[j] for j in opts),min(bv[j] for j in opts),min(cv[j] for j in opts),int(a!=act))
+    # Zero-payment countries have only beta = 0.
+    if zero_only:
+        at=profile(0,1)
+        return support,[(F(0),at,at)]
+    lines=list(dict.fromkeys(zip(h,b)))
+    count=len(lines)
+    # Bounds for each distinct utility line at widths 0 and tol.
+    lo=[(0,1)]*(2*count); hi=[None]*(2*count)
+    for j in range(count):
         for k in range(j):
-            top,bot=(j,k) if b[j]>=b[k] else (k,j)
-            den=b[top]-b[bot]; dif=h[bot]-h[top]
+            top,bot=(j,k) if lines[j][1]>=lines[k][1] else (k,j)
+            den=lines[top][1]-lines[bot][1]; dif=lines[bot][0]-lines[top][0]
             if not den:
                 if dif:
                     bad=top if dif>0 else bot
                     hi[bad]=(-1,1)
-                    if abs(dif)>tol:hi[bad+13]=(-1,1)
+                    if abs(dif)>tol:hi[bad+count]=(-1,1)
             else:
-                for p,q,lw,up in ((top,bot,dif,dif),(top+13,bot+13,dif-tol,dif+tol)):
+                for p,q,lw,up in ((top,bot,dif,dif),(top+count,bot+count,dif-tol,dif+tol)):
                     num,dd=lo[p]
                     if lw*dd>num*den:lo[p]=lw,den
                     u=hi[q]
@@ -75,13 +88,8 @@ def local(ev,bv,cv,av,rate,scale,act):
             if z is not None: edges.add(F(*z))
     # Recompute the entire utility vector locally at EVERY point and on BOTH
     # sides via interior mediants. No national active set is maintained.
-    def profile(num,den):
-        u=[p*den+q*num for p,q in zip(h,b)]
-        um=max(u); a=u.index(um); cut=um-tol*den
-        opts=[j for j in range(13) if u[j]>=cut]
-        return (ev[a],bv[a],cv[a],av[a],min(ev[j] for j in opts),min(bv[j] for j in opts),min(cv[j] for j in opts),int(a!=act))
     prev=(0,)*8
-    ordered=sorted(edges); data=[]
+    ordered=sorted(edges,key=rational_order); data=[]
     for j,x in enumerate(ordered):
         a,b0=x.numerator,x.denominator
         if j+1<len(ordered):
@@ -94,14 +102,14 @@ def local(ev,bv,cv,av,rate,scale,act):
 def country(cc,rate,z):
     ids,blocks,chosen,ref,s,targ,rawtg=z
 
+    positive=regional[cc][1]>0
     evs=defaultdict(list)
     for idx,vals in enumerate(zip(*blocks)):
-        _,changes=local(*vals,rate,s,chosen[idx])
+        _,changes=local(*vals,rate,s,chosen[idx],zero_only=not positive)
         for edge,at,after in changes:evs[edge].append((at,after))
-    positive=regional[cc][1]>0
     opts={k:[None,None,0] for k in targ}
     pre=[0]*8
-    for x in sorted(evs):
+    for x in sorted(evs,key=rational_order):
         p=pre.copy()
         for delta,delta2 in evs[x]:
             for j in range(8):

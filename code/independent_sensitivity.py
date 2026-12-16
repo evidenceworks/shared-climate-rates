@@ -55,29 +55,66 @@ def pairwise_cells(intercepts, slopes):
     return regions
 
 def scalar_outcomes(e,b,c,fixed_lambda=None):
+    # Use a common dyadic scale; compare rational bounds by cross-products.
     a = np.maximum(c-c[:,[0]], 0.)
-    changes = defaultdict(lambda:[F(0),F(0),F(0)])
-    totals = [F(0),F(0),F(0)]
-    segments = 0
+    ratios = [[float(v).as_integer_ratio() for v in x.flat] for x in (e,b,c,a)]
+    power = max(d.bit_length()-1 for rr in ratios for _,d in rr)
+    scale = 1 << power
+    blocks = [[n << (power-d.bit_length()+1) for n,d in rr] for rr in ratios]
     lam = None if fixed_lambda is None else ff(fixed_lambda)
+    changes = defaultdict(lambda:[0,0,0])
+    totals = [0,0,0]
+    segments = 0
     for i in range(len(e)):
-        er,br,cr,ar = ([ff(v) for v in x[i]] for x in (e,b,c,a))
-        intercepts, slopes = (er,ar) if lam is None else ([ev+lam*av for ev,av in zip(er,ar)],br)
-        cells = pairwise_cells(intercepts,slopes)
+        er,br,cr,ar = (x[13*i:13*i+13] for x in blocks)
+        if lam is None:
+            intercepts, slopes = er,ar
+        else:
+            intercepts = [x*lam.denominator+lam.numerator*y for x,y in zip(er,ar)]
+            slopes = [x*lam.denominator for x in br]
+        grouped = {}
+        for k,(h,m) in enumerate(zip(intercepts,slopes)):
+            if m not in grouped or h > grouped[m][0]:
+                grouped[m] = (h,[k])
+            elif h == grouped[m][0]:
+                grouped[m][1].append(k)
+        lines = [(m,h,actions) for m,(h,actions) in grouped.items()]
+        cells = []
+        for m,h,actions in lines:
+            ln,ld = 0,1
+            hn,hd = None,None
+            for mt,ht,_ in lines:
+                den,num = m-mt,ht-h
+                if den > 0:
+                    if num*ld > ln*den:
+                        ln,ld = num,den
+                elif den < 0:
+                    num,den = -num,-den
+                    if hn is None or num*hd < hn*den:
+                        hn,hd = num,den
+                if hn is not None and ln*hd >= hn*ld:
+                    break
+            else:
+                cells.append((F(ln,ld),None if hn is None else F(hn,hd),actions))
+        cells.sort(key=lambda x:x[0])
+        assert cells and cells[0][0] == 0 and cells[-1][1] is None
+        assert all(x[1] == y[0] for x,y in zip(cells,cells[1:]))
         segments += len(cells)
         previous = None
         for left,_,actions in cells:
-            vals = [min(x[s] for s in actions) for x in (er,br,cr)]
+            vals = [min(x[j] for j in actions) for x in (er,br,cr)]
             if previous is None:
-                totals = [x+y for x,y in zip(totals,vals)]
+                for j,v in enumerate(vals): totals[j] += v
             else:
-                changes[left] = [x+y-z for x,y,z in zip(changes[left],vals,previous)]
+                change = changes[left]
+                for j,v in enumerate(vals): change[j] += v-previous[j]
             previous = vals
     result=[];left=F(0)
     for right in sorted(changes)+[None]:
-        result.append((left,right,tuple(totals)))
+        result.append((left,right,tuple(F(v,scale) for v in totals)))
         if right is not None:
-            totals = [x+y for x,y in zip(totals,changes[right])];left=right
+            for j,v in enumerate(changes[right]): totals[j] += v
+            left=right
     return result,segments
 
 SCENARIOS = [
@@ -132,7 +169,7 @@ def coverage_dp(regions,cutoff,max_q=7):
         rows.append({'q':q,'coverage':best.bit_count(),'lower':len(names)-best.bit_count(),'prices':states[best], 'covered':[n for j,n in enumerate(names) if best&(1<<j)],'states':len(states)})
     return rows
 
-def evaluate(arr,lam,beta,raw,effective):
+def response_minima(arr,lam,beta):
     e,b,c=arr;a=np.maximum(c-c[:,[0]],0.)
     cp,bp=lam*a,beta*b;pay=e+cp+bp
     gap=pay.max(1)[:,None]-pay
@@ -142,8 +179,14 @@ def evaluate(arr,lam,beta,raw,effective):
     for band in BANDS:
         admit=gap<=band*scale[:,None]+guard[:,None]
         low=[math.fsum(np.min(np.where(admit,x,np.inf),axis=1)) for x in (e,b,c)]
-        rows.append({'band':band,'pass':all(x>=float(y) for x,y in zip(low,effective)), 'E_min':low[0],'B_min':low[1],'C20_min':low[2], 'margin':min((x-y)/max(1.,abs(y)) for x,y in zip(low,raw))})
+        rows.append(low)
     return rows
+
+def assess_minima(minima,raw,effective):
+    return [{'band':band,'pass':all(x>=float(y) for x,y in zip(low,effective)), 'E_min':low[0],'B_min':low[1],'C20_min':low[2], 'margin':min((x-y)/max(1.,abs(y)) for x,y in zip(low,raw))} for band,low in zip(BANDS,minima)]
+
+def evaluate(arr,lam,beta,raw,effective):
+    return assess_minima(response_minima(arr,lam,beta),raw,effective)
 
 def regional_E_upper(arr,cutoff):
     """Exact regional dominance bound, independent of stored witness choices."""
@@ -185,13 +228,13 @@ def main(args):
     started=time.perf_counter();repo=args.repository.resolve();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     assert hashlib.sha256(args.database.read_bytes()).hexdigest()==SHA
     base={r['country']:r for r in csv.DictReader((repo/'certificates/Frozen_Baselines.csv').open())}
-    mats={};regions={s[0]:{} for s in SCENARIOS};cells_cache={};source_rows=[]
+    mats={};regions={s[0]:{} for s in SCENARIOS};source_rows=[]
     with sqlite3.connect(args.database.resolve().as_uri()+'?mode=ro',uri=True) as db:
         schema=[r[1] for r in db.execute('pragma table_info(value)')]
         for country,row in base.items():
             x=np.array(db.execute('select net_econ_value,biodiversity,net_ghg_co2e from value where country=? order by sdu,scenario_id',(country,)).fetchall()).reshape(-1,13,3)
             arr=tuple(x[:,:,k] for k in range(3));mats[country]=arr
-            cells,n=scalar_outcomes(*arr);cells_cache[country]=cells
+            cells,n=scalar_outcomes(*arr)
             for scenario in SCENARIOS:
                 regions[scenario[0]][country]=compliant_regions(cells,targets(row,scenario)[1])
             source_rows.append({'country':country,'units':len(x),'positive_length_unit_segments':n,'country_open_cells':len(cells)})
@@ -232,13 +275,18 @@ def main(args):
         policies[('Belgium_relaxed',int(r['q']))].append((r['country'],float(r['lambda_climate']),float(r['beta_B'])))
     fixed=[(r['country'],float(r['lambda_climate']),float(r['beta_B'])) for r in csv.DictReader((repo/'data/fixed_groups/fixed_group_policies.csv').open())]
     policies[('CEE_fixed',2)]=fixed
-    policy_checks=[];policy_summaries=[]
+    policy_checks=[];policy_summaries=[];minima_cache={}
+    def evaluate_policy(country,lam,beta,raw,eff):
+        key=country,lam,beta
+        if key not in minima_cache:
+            minima_cache[key]=response_minima(mats[country],lam,beta)
+        return assess_minima(minima_cache[key],raw,eff)
     for scenario in SCENARIOS:
         for (tag,q),pol in policies.items():
             passes=[]
             for country,lam,beta in pol:
                 raw,eff=targets(base[country],scenario)
-                tests=evaluate(mats[country],lam,beta,raw,eff)
+                tests=evaluate_policy(country,lam,beta,raw,eff)
                 for t in tests:
                     policy_checks.append({'scenario':scenario[0],'construction':tag,'q':q,'country':country,'lambda':lam,'beta':beta,**t})
                 passes.append(all(t['pass'] for t in tests))
@@ -268,7 +316,7 @@ def main(args):
     loco=[]
     checked={}
     for (tag,q),pol in policies.items():
-        checked[(tag,q)]={n:(lam,beta,all(t['pass'] for t in evaluate(mats[n],lam,beta,*targets(base[n],SCENARIOS[2])))) for n,lam,beta in pol}
+        checked[(tag,q)]={n:(lam,beta,all(t['pass'] for t in evaluate_policy(n,lam,beta,*targets(base[n],SCENARIOS[2])))) for n,lam,beta in pol}
     for omitted in sorted(base):
         reg={n:sp for n,sp in regions['primary'].items() if n!=omitted}
         anchor=anchors['Slovenia' if omitted=='Belgium' else 'Belgium_primary']

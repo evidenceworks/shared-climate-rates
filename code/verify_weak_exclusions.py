@@ -10,7 +10,7 @@ from fractions import Fraction as F
 from collections import defaultdict
 import argparse, csv, hashlib, json, sqlite3, time
 import numpy as np
-from verify_breadth import upper_envelope, rational
+from verify_breadth import upper_envelope, rational, dyadic
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_SHA = "f82ee0744c2eb30c6b72f5fbc993a42645ebb09264917f9b940198a02c36497d"
@@ -36,11 +36,16 @@ def run(database, output):
         ).reshape(-1, 13, 3)
         e, b, c = x[:, :, 0], x[:, :, 1], x[:, :, 2]
         a = np.maximum(c - c[:, 0, None], 0)
-        ef = [[rational(v) for v in rr] for rr in e]
-        af = [[rational(v) for v in rr] for rr in a]
-        bf = [[rational(v) for v in rr] for rr in b]
-        cf = [[rational(v) for v in rr] for rr in c]
+        payoff, payoff_scale = dyadic(np.stack((e, a)))
+        size = e.size
+        ef = [payoff[i:i+13] for i in range(0, size, 13)]
+        af = [payoff[i:i+13] for i in range(size, 2*size, 13)]
+        bv, b_scale = dyadic(b)
+        cv, c_scale = dyadic(c)
+        bf = [bv[i:i+13] for i in range(0, size, 13)]
+        cf = [cv[i:i+13] for i in range(0, size, 13)]
         g = [ef, bf, cf]
+        denominators = (payoff_scale, b_scale, c_scale)
         target = np.array(
             [
                 float(row["E0"]),
@@ -50,10 +55,14 @@ def run(database, output):
         )
         effective = [rational(v) for v in target - 1e-8 * np.maximum(1, abs(target))]
         scales = [rational(max(1, abs(v))) for v in target]
+        bounds = [t * d for t, d in zip(effective, denominators)]
+        lower = [-((-t.numerator) // t.denominator) for t in bounds]
+        margins = [(t.numerator, t.denominator, s.numerator, s.denominator, d)
+                   for t, s, d in zip(effective, scales, denominators)]
         events = defaultdict(list)
         state = []
-        totals = [F(0), F(0), F(0)]
-        at_zero = [F(0), F(0), F(0)]
+        totals = [0, 0, 0]
+        at_zero = [0, 0, 0]
 
         def maxima(i, actions):
             return tuple(max(g[k][i][s] for s in actions) for k in range(3))
@@ -78,10 +87,11 @@ def run(database, output):
         def examine(values, location):
             nonlocal possible, tested, best_margin, best_location
             tested += 1
-            valid = all(v >= t for v, t in zip(values, effective))
+            valid = all(v >= t for v, t in zip(values, lower))
             possible += int(valid)
             margin = min(
-                float((v - t) / s) for v, t, s in zip(values, effective, scales)
+                ((v * td - tn * d) * sd) / (d * td * sn)
+                for v, (tn, td, sn, sd, d) in zip(values, margins)
             )
             if margin > best_margin:
                 best_margin = margin
@@ -92,7 +102,8 @@ def run(database, output):
             examine(totals, "open cell before " + str(float(price)))
             point = totals.copy()
             for i, new_actions in changes:
-                u = [ev + price * av for ev, av in zip(ef[i], af[i])]
+                u = [ev * price.denominator + price.numerator * av
+                     for ev, av in zip(ef[i], af[i])]
                 top = max(u)
                 all_ties = [s for s, v in enumerate(u) if v == top]
                 vp = maxima(i, all_ties)

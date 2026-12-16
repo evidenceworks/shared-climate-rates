@@ -52,8 +52,8 @@ def upper_hull(intercepts, slopes):
         crossing = None
         while hull:
             old_m, old_h = hull[-1]
-            crossing = F(old_h - h, m - old_m)
-            if len(hull) == 1 or crossing > starts[-1]:
+            crossing = (old_h - h, m - old_m)
+            if len(hull) == 1 or crossing[0] * starts[-1][1] > starts[-1][0] * crossing[1]:
                 break
             hull.pop()
             starts.pop()
@@ -77,7 +77,8 @@ def reconstruct_events(blocks, scale, rate):
         delta = max(scale, *map(abs, e[i])) * epsilon.numerator * lam.denominator
         for kind, width in enumerate((0, delta)):
             for action, (h, m) in enumerate(zip(hs, bs)):
-                lower, upper = F(0), None
+                ln,ld = 0,1
+                hn,hd = None,None
                 possible = True
                 for env_m, env_h in envelope:
                     slope, rhs = m - env_m, env_h - h - width
@@ -86,31 +87,53 @@ def reconstruct_events(blocks, scale, rate):
                             possible = False
                             break
                     elif slope > 0:
-                        if rhs * lower.denominator > lower.numerator * slope:
-                            lower = F(rhs, slope)
+                        if rhs*ld > ln*slope:
+                            ln,ld = rhs,slope
                     else:
-                        candidate = F(rhs, slope)
-                        if upper is None or candidate < upper:
-                            upper = candidate
-                if not possible or (upper is not None and lower > upper):
+                        num,den = -rhs,-slope
+                        if hn is None or num*hd < hn*den:
+                            hn,hd = num,den
+                    if hn is not None and ln*hd > hn*ld:
+                        possible = False
+                        break
+                if not possible:
                     continue
+                lower = F(ln,ld)
                 changes[lower].append((i, action, kind, True))
-                if upper is None:
+                if hn is None:
                     tails[kind] += 1
                 else:
-                    changes[upper].append((i, action, kind, False))
+                    changes[F(hn,hd)].append((i, action, kind, False))
                 counts[kind] += 1
     return changes, counts, tails, hull_sizes
 
 
-def exact_sweep(blocks, scale, rate, positive, events, targets):
+def sorted_endpoints(values):
+    """Use integer bins to order separated endpoints; resolve each bin exactly."""
+    keyed = sorted((((x.numerator << 32) // x.denominator, x) for x in values),
+                   key=lambda row: row[0])
+    ordered, start = [], 0
+    while start < len(keyed):
+        end = start + 1
+        while end < len(keyed) and keyed[end][0] == keyed[start][0]:
+            end += 1
+        group = [x for _, x in keyed[start:end]]
+        if len(group) > 1:
+            group.sort()
+        ordered.extend(group)
+        start = end
+    return ordered
+
+
+def exact_sweep(blocks, scale, rate, positive, events, targets, points=None):
     e, b, c, gain = blocks
     n = len(e)
     active = [[set() for _ in range(n)] for _ in range(2)]
     current = [(0,) * 7 for _ in range(n)]
     sums = [0] * 7
-    bounds = {k: [F(float(t) - 1e-8 * max(1.0, abs(float(t)))) * scale for t in values]
+    bounds = {k: [math.ceil(F(float(t) - 1e-8 * max(1.0, abs(float(t)))) * scale) for t in values]
               for k, values in targets.items()}
+    lam = F(rate)
     answer = {k: {'maxE': None, 'minT': None, 'feasible_points': 0,
                   'feasible_open_intervals': 0} for k in targets}
     def update(entries, entering):
@@ -135,25 +158,28 @@ def exact_sweep(blocks, scale, rate, positive, events, targets):
     def inspect(beta, point):
         if (positive and point and beta == 0) or (not positive and (not point or beta != 0)):
             return
-        for key, floor in bounds.items():
-            if any(F(v) < f for v, f in zip(sums[4:], floor)):
-                continue
+        feasible = [key for key,floor in bounds.items()
+                    if sums[4]>=floor[0] and sums[5]>=floor[1] and sums[6]>=floor[2]]
+        if not feasible: return
+        transfer_n = lam.numerator*sums[3]*beta.denominator + beta.numerator*sums[1]*lam.denominator
+        transfer_d = scale*lam.denominator*beta.denominator
+        for key in feasible:
             r = answer[key]
             r['feasible_points' if point else 'feasible_open_intervals'] += 1
-            value_e = F(sums[0], scale)
-            value_t = F(rate) * F(sums[3], scale) + beta * F(sums[1], scale)
-            if r['maxE'] is None or value_e > r['maxE']:
-                r['maxE'] = value_e
-            if r['minT'] is None or value_t < r['minT']:
-                r['minT'] = value_t
-    for point in sorted(events):
+            previous_e, previous_t = r['maxE'], r['minT']
+            if previous_e is None or sums[0]*previous_e.denominator > previous_e.numerator*scale:
+                r['maxE'] = F(sums[0], scale)
+            if previous_t is None or transfer_n*previous_t.denominator < previous_t.numerator*transfer_d:
+                r['minT'] = F(transfer_n, transfer_d)
+    for point in (sorted_endpoints(events) if points is None else points):
         # A closed endpoint first adds entering actions; only then do leaving
         # actions disappear, giving the following open cell (or infinite tail).
-        update(events[point], True)
+        entries = events[point]
+        update(entries, True)
         inspect(point, True)
         if not positive:
             break
-        update(events[point], False)
+        update(entries, False)
         inspect(point, False)
     return answer
 
@@ -168,13 +194,14 @@ def verify_one(task):
     blocks, scale = integer_data(raw)
     events, counts, tails, hull_sizes = reconstruct_events(blocks, scale, rate)
     production = json.loads((Path(output) / f'{country}_{rate:.2f}.json').read_text())
-    endpoint_hash = hashlib.sha256('\n'.join(map(str, sorted(events))).encode()).hexdigest()
+    points = sorted_endpoints(events)
+    endpoint_hash = hashlib.sha256('\n'.join(map(str, points)).encode()).hexdigest()
     assert endpoint_hash == production['exact_endpoint_sha256'], (country, rate, 'endpoint hash')
     assert counts == [production['canonical_intervals'], production['band_intervals']]
     assert tails == [production['unbounded_canonical_intervals'], production['unbounded_band_intervals']]
     assert targets == production['targets']
     assert positive == production['positive']
-    optima = exact_sweep(blocks, scale, rate, positive, events, targets)
+    optima = exact_sweep(blocks, scale, rate, positive, events, targets, points)
     for target, result in optima.items():
         old = production['results'][target]
         for objective in ('maxE', 'minT'):

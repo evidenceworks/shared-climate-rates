@@ -7,7 +7,6 @@ LICENSES/CC0-1.0.txt,Source-data public-domain dedication,,
 LICENSES/README.md,License allocation by material,,
 LICENSES/third-party.md,Source and software attribution,,
 README.md,Reproduction instructions and Colab link,,
-SCIENTIFIC_SHA256SUMS.txt,Checksums for scientific files,,code/reproduce.py
 certificates/Frozen_Baselines.csv,"National baselines, maxima and regional membership",,code/verify_coefficients.py;code/verify_breadth.py;code/check.py
 certificates/MANIFEST_SHA256.csv,Identities of the original certificate files,,code/consolidate.py
 certificates/alternative_best_witnesses.csv,National policies under alternative payment schedules,,code/consolidate.py;code/verify_coefficients.py
@@ -235,6 +234,7 @@ data/subgroup_accounts.csv,Separate EU23 and regional accounts,code/consolidate.
 data/weighted_costs/cost_lines.csv,Operating-cost lines and Slovenian program status,code/weighted_costs.py,code/check_weighted_costs.py
 data/weighted_costs/country_checks.csv,Guarantees for unequal-cost attaining policies,code/weighted_costs.py,code/check_weighted_costs.py
 data/weighted_costs/coverage_bounds.json,"Unequal-cost exclusions, probes and policy keys",code/weighted_costs.py,code/check_weighted_costs.py
+docs/checksums.sha256,Checksums for scientific files,,code/reproduce.py;notebooks/reproduce.ipynb
 docs/data.md,Data definitions and numerical conventions,,
 docs/files.csv,Complete file contents and calculation index,,
 docs/results.md,Article results and reproduction commands,,

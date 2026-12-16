@@ -4,7 +4,7 @@ This repository provides the European land-use coefficients, code and results fo
 
 [Open in Google Colab](https://colab.research.google.com/github/evidenceworks/shared-climate-rates/blob/main/notebooks/reproduce.ipynb)
 
-Select **Core** to recompute the analysis or **Quick** to check the supplied results and certificates, then run all cells. The notebook downloads the files, prepares an isolated Python 3.12 environment and returns a results ZIP with a timing record. Use a CPU runtime. Allow about fifteen minutes for Core and one minute for Quick, including setup; times vary with the hardware and connection.
+Run all cells on a CPU runtime. **Core**, selected by default, recomputes the analysis; **Quick** checks the supplied results and certificates. The notebook downloads the files, prepares Python 3.12.16 and returns `ERE_Core_Results.zip` or `ERE_Quick_Results.zip`, including timings and verification results.
 
 For local execution, install the pinned packages in Python 3.12. Core requires Linux x86-64 with NumPy `longdouble.nmant == 63`.
 

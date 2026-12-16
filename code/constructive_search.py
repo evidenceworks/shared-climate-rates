@@ -11,6 +11,10 @@ def main(args):
         for n in bases:
             x=np.array(db.execute('select net_econ_value,biodiversity,net_ghg_co2e from value where country=? order by sdu,scenario_id',(n,)).fetchall()).reshape(-1,13,3)
             mats[n]=tuple(x[:,:,k] for k in range(3))
+    from functools import lru_cache
+    @lru_cache(maxsize=4)
+    def rate_cells(country,lam):
+        return scalar_outcomes(*mats[country],fixed_lambda=lam)[0]
     cache={};searches=[];certs=[]
     def pick(country,lam,scenario):
         key=(country,lam,scenario[0])
@@ -19,7 +23,7 @@ def main(args):
         zero=evaluate(arr,lam,0.,raw,eff)
         if all(r['pass'] for r in zero):
             answer=(0.,zero);searches.append({'country':country,'lambda':lam,'scenario':scenario[0],'exact_feasible_cells':'not_needed','status':'zero_complement'});cache[key]=answer;return answer
-        cells,_=scalar_outcomes(*arr,fixed_lambda=lam)
+        cells=rate_cells(country,lam)
         feasible=[(lo,hi,vals) for lo,hi,vals in cells if all(v>=bound for v,bound in zip(vals,eff))]
         feasible.sort(key=lambda r:min((float(v)-x)/max(1.,abs(x)) for v,x in zip(r[2],raw)),reverse=True)
         found=None
